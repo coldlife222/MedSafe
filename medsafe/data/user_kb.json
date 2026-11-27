@@ -1,0 +1,2130 @@
+{
+  "version": "1.0",
+  "description": "本机经 API 维护的知识库增量、覆盖与删除墓碑",
+  "revision": 24,
+  "updated": "2026-09-19",
+  "drugs": [
+    {
+      "id": "fluoxetine",
+      "name": "氟西汀",
+      "english": "Fluoxetine",
+      "category": "抗抑郁药 / SSRI",
+      "class_detail": "选择性 5-羟色胺再摄取抑制剂，经 CYP2D6 代谢，为 CYP2D6 强抑制剂",
+      "indications": "抑郁症、强迫症、神经性贪食症、惊恐障碍",
+      "common_dosage": "起始 20mg 每日 1 次晨服，最大 60mg/日",
+      "route": "口服",
+      "pregnancy_category": "C",
+      "food_relation": "after_food",
+      "adverse_reactions": "恶心、失眠、头痛、焦虑、性功能障碍、低钠血症",
+      "precautions": "起效需 2-4 周；警惕 5-羟色胺综合征；不可突然停药",
+      "contraindications": "禁与单胺氧化酶抑制剂（MAOI）合用，停用 MAOI 14 天内禁用",
+      "pediatric": "caution",
+      "notes": "停药需逐渐减量，避免撤药反应",
+      "source": "药品说明书；《中国抑郁障碍防治指南》",
+      "aliases": [
+        "百忧解",
+        "氟苯氧丙胺",
+        "盐酸氟西汀"
+      ],
+      "brand_names": [
+        "百忧解",
+        "奥麦伦",
+        "优克"
+      ],
+      "contraindicated_conditions": [
+        "使用MAOI",
+        "癫痫/惊厥史",
+        "青光眼"
+      ],
+      "max_single_mg": 60,
+      "max_daily_mg": 80,
+      "interval_hours": 24,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "amitriptyline",
+      "name": "阿米替林",
+      "english": "Amitriptyline",
+      "category": "抗抑郁药 / 三环类(TCA)",
+      "class_detail": "三环类抗抑郁药，具抗胆碱与镇静作用，经 CYP2D6/2C19 代谢",
+      "indications": "抑郁症、神经病理性疼痛、偏头痛预防",
+      "common_dosage": "起始 25mg 每日 1-2 次，逐渐加量至 150mg/日",
+      "route": "口服",
+      "pregnancy_category": "D",
+      "food_relation": "after_food",
+      "adverse_reactions": "口干、便秘、视物模糊、尿潴留、体位性低血压、QT 间期延长",
+      "precautions": "老年人从小剂量开始；监测心电图；服药期间避免饮酒",
+      "contraindications": "禁与 MAOI 合用；近期心肌梗死、青光眼、前列腺肥大伴尿潴留禁用",
+      "pediatric": "contra",
+      "notes": "过量致死风险高，处方量需严格控制",
+      "source": "药品说明书；神经病理性疼痛诊疗指南",
+      "aliases": [
+        "盐酸阿米替林",
+        "阿密替林"
+      ],
+      "brand_names": [
+        "阿米替林片"
+      ],
+      "contraindicated_conditions": [
+        "青光眼",
+        "心律失常",
+        "使用MAOI",
+        "前列腺增生"
+      ],
+      "max_single_mg": 150,
+      "max_daily_mg": 300,
+      "interval_hours": 24,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "apixaban",
+      "name": "阿哌沙班",
+      "english": "Apixaban",
+      "category": "抗凝药 / 直接Xa因子抑制剂(DOAC)",
+      "class_detail": "直接抑制凝血因子 Xa，是 CYP3A4 与 P-糖蛋白的双重底物",
+      "indications": "非瓣膜性房颤卒中预防、深静脉血栓与肺栓塞的治疗及预防",
+      "common_dosage": "房颤 5mg 每日 2 次；高龄/低体重/肾功能不全减为 2.5mg 每日 2 次",
+      "route": "口服",
+      "pregnancy_category": "D",
+      "food_relation": "any",
+      "adverse_reactions": "出血、贫血、瘀斑、鼻衄",
+      "precautions": "定期评估肾功能与出血风险；不可随意停药",
+      "contraindications": "活动性出血、严重肝损伤伴凝血障碍、机械心脏瓣膜禁用",
+      "pediatric": "contra",
+      "notes": "无需常规监测 INR，但需定期监测肾功能",
+      "source": "药品说明书；房颤管理指南",
+      "aliases": [
+        "阿哌沙班片",
+        "艾乐妥"
+      ],
+      "brand_names": [
+        "艾乐妥"
+      ],
+      "contraindicated_conditions": [
+        "活动性溃疡/出血",
+        "肝病",
+        "肾功能不全"
+      ],
+      "max_single_mg": 10,
+      "max_daily_mg": 20,
+      "interval_hours": 12,
+      "renal_adjust": true,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "ticagrelor",
+      "name": "替格瑞洛",
+      "english": "Ticagrelor",
+      "category": "抗血小板药 / P2Y12抑制剂",
+      "class_detail": "可逆性 P2Y12 受体拮抗剂，经 CYP3A4 代谢",
+      "indications": "急性冠脉综合征、经皮冠状动脉介入治疗后抗血小板治疗",
+      "common_dosage": "负荷量 180mg，维持 90mg 每日 2 次",
+      "route": "口服",
+      "pregnancy_category": "C",
+      "food_relation": "any",
+      "adverse_reactions": "出血、呼吸困难、血尿酸升高、心动过缓",
+      "precautions": "合用的阿司匹林维持剂量不宜超过 100mg/日；监测出血征象",
+      "contraindications": "活动性出血、颅内出血史、重度肝功能不全禁用",
+      "pediatric": "contra",
+      "notes": "服药后呼吸困难较常见，多数可自行缓解",
+      "source": "药品说明书；急性冠脉综合征诊疗指南",
+      "aliases": [
+        "倍林达",
+        "替格瑞洛片"
+      ],
+      "brand_names": [
+        "倍林达"
+      ],
+      "contraindicated_conditions": [
+        "活动性溃疡/出血",
+        "肝病"
+      ],
+      "max_single_mg": 180,
+      "max_daily_mg": 180,
+      "interval_hours": 12,
+      "renal_adjust": true,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "enoxaparin",
+      "name": "依诺肝素",
+      "english": "Enoxaparin",
+      "category": "抗凝药 / 低分子肝素",
+      "class_detail": "低分子肝素，以抑制 Xa 因子为主，主要经肾脏排泄",
+      "indications": "静脉血栓栓塞的预防与治疗、急性冠脉综合征",
+      "common_dosage": "预防 40mg 每日 1 次皮下注射；治疗 1mg/kg 每 12 小时 1 次",
+      "route": "皮下注射",
+      "pregnancy_category": "B",
+      "food_relation": "any",
+      "adverse_reactions": "出血、注射部位瘀斑、血小板减少、长期使用致骨质疏松",
+      "precautions": "严重肾功能不全需减量；监测血小板计数",
+      "contraindications": "活动性出血、肝素诱导的血小板减少症病史禁用",
+      "pediatric": "caution",
+      "notes": "一般无需监测抗 Xa 活性，肾功能不全或体重极端者例外",
+      "source": "药品说明书；抗凝管理指南",
+      "aliases": [
+        "克赛",
+        "低分子肝素钠",
+        "依诺肝素钠"
+      ],
+      "brand_names": [
+        "克赛"
+      ],
+      "contraindicated_conditions": [
+        "活动性溃疡/出血",
+        "肾功能不全"
+      ],
+      "max_single_mg": 100,
+      "max_daily_mg": 200,
+      "interval_hours": 12,
+      "renal_adjust": true,
+      "hepatic_adjust": false,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "rifampicin",
+      "name": "利福平",
+      "english": "Rifampicin",
+      "category": "抗结核药 / 利福霉素类",
+      "class_detail": "强效 CYP3A4/2C9 与 P-糖蛋白诱导剂，可显著降低合用药浓度",
+      "indications": "结核病、麻风病、军团菌感染、脑膜炎球菌带菌者",
+      "common_dosage": "结核 450-600mg 每日 1 次，空腹晨服",
+      "route": "口服",
+      "pregnancy_category": "C",
+      "food_relation": "empty",
+      "adverse_reactions": "肝毒性、胃肠不适、体液橙染、流感样综合征、血小板减少",
+      "precautions": "空腹服用吸收更佳；定期监测肝功能与血常规",
+      "contraindications": "严重肝功能不全、胆道梗阻、对利福霉素类过敏者禁用",
+      "pediatric": "ok",
+      "notes": "服药后尿、汗、泪可呈橙红色，属正常现象",
+      "source": "药品说明书；结核病诊疗指南",
+      "aliases": [
+        "甲哌利福霉素",
+        "利福平胶囊"
+      ],
+      "brand_names": [
+        "利福平胶囊"
+      ],
+      "contraindicated_conditions": [
+        "肝病"
+      ],
+      "max_single_mg": 600,
+      "max_daily_mg": 600,
+      "interval_hours": 24,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "isoniazid",
+      "name": "异烟肼",
+      "english": "Isoniazid",
+      "category": "抗结核药",
+      "class_detail": "抑制结核分枝杆菌分枝菌酸合成，经 N-乙酰转移酶代谢，可抑制 CYP2C19",
+      "indications": "各型结核病（常与利福平、吡嗪酰胺联合）",
+      "common_dosage": "300mg 每日 1 次，或 600mg 每周 2-3 次",
+      "route": "口服",
+      "pregnancy_category": "C",
+      "food_relation": "empty",
+      "adverse_reactions": "肝毒性、周围神经炎、皮疹、药物性狼疮",
+      "precautions": "同服维生素 B6 可预防周围神经炎；定期监测肝功能",
+      "contraindications": "活动性肝病、既往异烟肼中毒史禁用",
+      "pediatric": "ok",
+      "notes": "快乙酰化型人群肝毒性风险更高",
+      "source": "药品说明书；结核病诊疗指南",
+      "aliases": [
+        "雷米封",
+        "异烟肼片"
+      ],
+      "brand_names": [
+        "异烟肼片"
+      ],
+      "contraindicated_conditions": [
+        "肝病"
+      ],
+      "max_single_mg": 300,
+      "max_daily_mg": 300,
+      "interval_hours": 24,
+      "renal_adjust": true,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "valproate",
+      "name": "丙戊酸钠",
+      "english": "Valproate Sodium",
+      "category": "抗癫痫药 / 心境稳定剂",
+      "class_detail": "通过增强 GABA 能抑制作用控制发作，为广谱抗癫痫药",
+      "indications": "全面性与部分性癫痫发作、双相情感障碍躁狂发作、偏头痛预防",
+      "common_dosage": "起始 400mg/日分 1-2 次，维持 600-1200mg/日",
+      "route": "口服",
+      "pregnancy_category": "X",
+      "food_relation": "after_food",
+      "adverse_reactions": "体重增加、震颤、脱发、血小板减少、肝毒性、高氨血症",
+      "precautions": "育龄女性须严格避孕；定期监测肝功能、血常规与血药浓度",
+      "contraindications": "妊娠期偏头痛预防禁用；严重肝功能不全、尿素循环障碍禁用",
+      "pediatric": "caution",
+      "notes": "治疗窗窄，必要时监测血药浓度",
+      "source": "药品说明书；癫痫诊疗指南",
+      "aliases": [
+        "德巴金",
+        "二丙基乙酸钠",
+        "丙戊酸"
+      ],
+      "brand_names": [
+        "德巴金",
+        "丙戊酸钠缓释片"
+      ],
+      "contraindicated_conditions": [
+        "妊娠",
+        "肝病"
+      ],
+      "max_single_mg": 500,
+      "max_daily_mg": 2000,
+      "interval_hours": 12,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "meropenem",
+      "name": "美罗培南",
+      "english": "Meropenem",
+      "category": "抗菌药 / 碳青霉烯类",
+      "class_detail": "广谱 β-内酰胺类，抑制细胞壁合成，对超广谱 β-内酰胺酶稳定",
+      "indications": "重症肺炎、腹腔感染、复杂性尿路感染、细菌性脑膜炎",
+      "common_dosage": "0.5-1g 每 8 小时 1 次静脉滴注",
+      "route": "静脉滴注",
+      "pregnancy_category": "B",
+      "food_relation": "any",
+      "adverse_reactions": "腹泻、恶心、皮疹、癫痫发作、肝功能异常",
+      "precautions": "肾功能不全需按肌酐清除率调整剂量；不宜与丙戊酸合用",
+      "contraindications": "对碳青霉烯类抗菌药过敏者禁用",
+      "pediatric": "ok",
+      "notes": "可显著降低丙戊酸血药浓度，导致癫痫失控",
+      "source": "药品说明书；抗微生物治疗指南",
+      "aliases": [
+        "美平",
+        "美罗培南三水物"
+      ],
+      "brand_names": [
+        "美平"
+      ],
+      "contraindicated_conditions": [],
+      "max_single_mg": 2000,
+      "max_daily_mg": 6000,
+      "interval_hours": 8,
+      "renal_adjust": true,
+      "hepatic_adjust": false,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "midazolam",
+      "name": "咪达唑仑",
+      "english": "Midazolam",
+      "category": "镇静催眠药 / 苯二氮䓬类",
+      "class_detail": "短效苯二氮䓬类，CYP3A4 的经典底物，具顺行性遗忘作用",
+      "indications": "术前镇静、麻醉诱导与维持、ICU 机械通气患者镇静",
+      "common_dosage": "术前镇静 0.05-0.1mg/kg 肌注；ICU 0.02-0.1mg/kg/h 静脉泵入",
+      "route": "静脉注射",
+      "pregnancy_category": "D",
+      "food_relation": "any",
+      "adverse_reactions": "呼吸抑制、低血压、顺行性遗忘、谵妄",
+      "precautions": "使用期间须监测呼吸与血氧；与阿片类合用时需减量",
+      "contraindications": "重症肌无力、严重呼吸功能不全、睡眠呼吸暂停综合征禁用",
+      "pediatric": "caution",
+      "notes": "与 CYP3A4 抑制剂合用可显著延长镇静时间",
+      "source": "药品说明书；临床麻醉学",
+      "aliases": [
+        "咪唑安定",
+        "力月西",
+        "咪达唑仑注射液"
+      ],
+      "brand_names": [
+        "力月西"
+      ],
+      "contraindicated_conditions": [
+        "睡眠呼吸暂停",
+        "哮喘/慢阻肺",
+        "肝病"
+      ],
+      "max_single_mg": 10,
+      "max_daily_mg": 60,
+      "interval_hours": 8,
+      "renal_adjust": true,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "hydrochlorothiazide",
+      "name": "氢氯噻嗪",
+      "english": "Hydrochlorothiazide",
+      "category": "利尿药 / 噻嗪类",
+      "class_detail": "抑制远曲小管钠-氯共转运体，经肾小管分泌排泄，可致低钾与高尿酸",
+      "indications": "高血压、心衰/肝硬化/肾病所致水肿",
+      "common_dosage": "12.5-25mg 每日 1 次晨服",
+      "route": "口服",
+      "pregnancy_category": "B",
+      "food_relation": "after_food",
+      "adverse_reactions": "低钾血症、高尿酸血症、高血糖、血脂异常、光敏反应",
+      "precautions": "定期监测电解质、血糖与血尿酸；痛风患者慎用",
+      "contraindications": "无尿、严重肾功能不全、磺胺类过敏者禁用",
+      "pediatric": "caution",
+      "notes": "与保钾利尿剂或 ACEI 联用可减少低钾风险",
+      "source": "药品说明书；高血压诊疗指南",
+      "aliases": [
+        "双氢克尿噻",
+        "氢氯噻嗪片",
+        "双克"
+      ],
+      "brand_names": [
+        "氢氯噻嗪片"
+      ],
+      "contraindicated_conditions": [
+        "肾功能不全",
+        "痛风/高尿酸"
+      ],
+      "max_single_mg": 50,
+      "max_daily_mg": 100,
+      "interval_hours": 24,
+      "renal_adjust": true,
+      "hepatic_adjust": false,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "empagliflozin",
+      "name": "恩格列净",
+      "english": "Empagliflozin",
+      "category": "降糖药 / SGLT2抑制剂",
+      "class_detail": "抑制肾近曲小管 SGLT2 促进尿糖排泄，兼具心脏与肾脏保护作用",
+      "indications": "2 型糖尿病、射血分数降低的心力衰竭、慢性肾脏病",
+      "common_dosage": "10mg 每日 1 次晨服，可增至 25mg",
+      "route": "口服",
+      "pregnancy_category": "D",
+      "food_relation": "any",
+      "adverse_reactions": "生殖泌尿道感染、容量不足、酮症酸中毒、联用胰岛素时低血糖",
+      "precautions": "注意会阴部卫生；围手术期暂停用药；监测酮体",
+      "contraindications": "1 型糖尿病、糖尿病酮症酸中毒禁用",
+      "pediatric": "contra",
+      "notes": "可发生血糖正常的酮症酸中毒，需警惕",
+      "source": "药品说明书；糖尿病诊疗指南",
+      "aliases": [
+        "欧唐静",
+        "恩格列净片"
+      ],
+      "brand_names": [
+        "欧唐静"
+      ],
+      "contraindicated_conditions": [
+        "肾功能不全",
+        "妊娠"
+      ],
+      "max_single_mg": 25,
+      "max_daily_mg": 25,
+      "interval_hours": 24,
+      "renal_adjust": true,
+      "hepatic_adjust": false,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "pioglitazone",
+      "name": "吡格列酮",
+      "english": "Pioglitazone",
+      "category": "降糖药 / 噻唑烷二酮类(TZD)",
+      "class_detail": "激活 PPAR-γ 改善胰岛素敏感性，可致水钠潴留",
+      "indications": "2 型糖尿病，尤其伴胰岛素抵抗者",
+      "common_dosage": "15-30mg 每日 1 次，最大 45mg/日",
+      "route": "口服",
+      "pregnancy_category": "C",
+      "food_relation": "any",
+      "adverse_reactions": "水肿、体重增加、心力衰竭加重、骨折风险增加",
+      "precautions": "监测体重与水肿；心衰患者禁用",
+      "contraindications": "心力衰竭、活动性肝病、膀胱癌病史禁用",
+      "pediatric": "contra",
+      "notes": "起效较慢，通常需数周才显效",
+      "source": "药品说明书；糖尿病诊疗指南",
+      "aliases": [
+        "艾可拓",
+        "盐酸吡格列酮"
+      ],
+      "brand_names": [
+        "艾可拓"
+      ],
+      "contraindicated_conditions": [
+        "慢性心力衰竭",
+        "肝病"
+      ],
+      "max_single_mg": 45,
+      "max_daily_mg": 45,
+      "interval_hours": 24,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "nifedipine",
+      "name": "硝苯地平",
+      "english": "Nifedipine",
+      "category": "降压药 / 二氢吡啶类钙拮抗剂",
+      "class_detail": "阻断 L 型钙通道扩张外周血管，经 CYP3A4 代谢",
+      "indications": "高血压、心绞痛、雷诺现象",
+      "common_dosage": "控释片 30-60mg 每日 1 次",
+      "route": "口服",
+      "pregnancy_category": "C",
+      "food_relation": "any",
+      "adverse_reactions": "头痛、面部潮红、踝部水肿、心悸、牙龈增生",
+      "precautions": "不可与葡萄柚汁同服；控释片须整片吞服",
+      "contraindications": "心源性休克、重度主动脉瓣狭窄禁用",
+      "pediatric": "caution",
+      "notes": "短效制剂不推荐用于长期降压治疗",
+      "source": "药品说明书；高血压诊疗指南",
+      "aliases": [
+        "心痛定",
+        "拜新同",
+        "硝苯地平控释片"
+      ],
+      "brand_names": [
+        "拜新同",
+        "硝苯地平控释片"
+      ],
+      "contraindicated_conditions": [
+        "慢性心力衰竭"
+      ],
+      "max_single_mg": 60,
+      "max_daily_mg": 120,
+      "interval_hours": 24,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "tamsulosin",
+      "name": "坦索罗辛",
+      "english": "Tamsulosin",
+      "category": "泌尿系统药 / α1受体阻滞剂",
+      "class_detail": "选择性 α1A 受体阻滞剂，松弛前列腺与膀胱颈平滑肌，经 CYP3A4 代谢",
+      "indications": "良性前列腺增生所致的下尿路症状",
+      "common_dosage": "0.2mg 每日 1 次，晚餐后服用",
+      "route": "口服",
+      "pregnancy_category": "B",
+      "food_relation": "after_food",
+      "adverse_reactions": "体位性低血压、头晕、射精异常、鼻塞",
+      "precautions": "起身宜缓慢；白内障手术前须告知医生正在服用本药",
+      "contraindications": "体位性低血压史、严重肝功能不全禁用",
+      "pediatric": "contra",
+      "notes": "与 PDE5 抑制剂合用需间隔至少 4 小时",
+      "source": "药品说明书；良性前列腺增生诊疗指南",
+      "aliases": [
+        "哈乐",
+        "盐酸坦索罗辛"
+      ],
+      "brand_names": [
+        "哈乐"
+      ],
+      "contraindicated_conditions": [
+        "肝病"
+      ],
+      "max_single_mg": 0.4,
+      "max_daily_mg": 0.4,
+      "interval_hours": 24,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "doxycycline",
+      "name": "多西环素",
+      "english": "Doxycycline",
+      "category": "抗菌药 / 四环素类",
+      "class_detail": "抑制细菌 30S 核糖体，易与二价/三价金属离子形成螯合物而影响吸收",
+      "indications": "支原体与衣原体感染、痤疮、恙虫病、布鲁菌病、立克次体病",
+      "common_dosage": "首剂 200mg，随后 100mg 每 12 小时 1 次",
+      "route": "口服",
+      "pregnancy_category": "D",
+      "food_relation": "after_food",
+      "adverse_reactions": "胃肠刺激、光敏反应、食管溃疡、牙齿着色",
+      "precautions": "服药后 30 分钟内不宜平卧；避免日晒；勿与钙铁制剂同服",
+      "contraindications": "妊娠期、哺乳期、8 岁以下儿童禁用",
+      "pediatric": "contra",
+      "notes": "与含钙、镁、铁、铝的制剂同服会显著降低吸收",
+      "source": "药品说明书；抗微生物治疗指南",
+      "aliases": [
+        "强力霉素",
+        "脱氧土霉素",
+        "盐酸多西环素"
+      ],
+      "brand_names": [
+        "多西环素片"
+      ],
+      "contraindicated_conditions": [
+        "妊娠",
+        "肝病"
+      ],
+      "max_single_mg": 200,
+      "max_daily_mg": 200,
+      "interval_hours": 12,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "gentamicin",
+      "name": "庆大霉素",
+      "english": "Gentamicin",
+      "category": "抗菌药 / 氨基糖苷类",
+      "class_detail": "抑制 30S 核糖体，经肾小球滤过排泄，具肾毒性与不可逆耳毒性",
+      "indications": "革兰阴性菌严重感染、感染性心内膜炎（联合用药）",
+      "common_dosage": "3-5mg/kg/日，分 1-3 次静脉滴注",
+      "route": "静脉滴注",
+      "pregnancy_category": "D",
+      "food_relation": "any",
+      "adverse_reactions": "不可逆耳毒性、肾毒性、神经肌肉阻滞",
+      "precautions": "监测血药浓度与肾功能；疗程一般不超过 7-10 天",
+      "contraindications": "重症肌无力、既往氨基糖苷类耳毒性史禁用",
+      "pediatric": "caution",
+      "notes": "治疗窗窄，必须监测谷浓度",
+      "source": "药品说明书；抗微生物治疗指南",
+      "aliases": [
+        "硫酸庆大霉素",
+        "庆大霉素注射液"
+      ],
+      "brand_names": [
+        "硫酸庆大霉素注射液"
+      ],
+      "contraindicated_conditions": [
+        "肾功能不全",
+        "神经精神病史"
+      ],
+      "max_single_mg": 240,
+      "max_daily_mg": 400,
+      "interval_hours": 8,
+      "renal_adjust": true,
+      "hepatic_adjust": false,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "vancomycin",
+      "name": "万古霉素",
+      "english": "Vancomycin",
+      "category": "抗菌药 / 糖肽类",
+      "class_detail": "抑制细胞壁合成，主要经肾脏排泄，具肾毒性",
+      "indications": "耐甲氧西林金黄色葡萄球菌感染、假膜性肠炎、严重革兰阳性菌感染",
+      "common_dosage": "15-20mg/kg 每 8-12 小时 1 次静脉滴注",
+      "route": "静脉滴注",
+      "pregnancy_category": "C",
+      "food_relation": "any",
+      "adverse_reactions": "肾毒性、耳毒性、红人综合征、中性粒细胞减少",
+      "precautions": "输注时间不宜短于 60 分钟；监测谷浓度与肾功能",
+      "contraindications": "对万古霉素过敏者禁用",
+      "pediatric": "caution",
+      "notes": "与哌拉西林-他唑巴坦联用时肾毒性风险升高",
+      "source": "药品说明书；抗微生物治疗指南",
+      "aliases": [
+        "稳可信",
+        "盐酸万古霉素"
+      ],
+      "brand_names": [
+        "稳可信"
+      ],
+      "contraindicated_conditions": [
+        "肾功能不全"
+      ],
+      "max_single_mg": 2000,
+      "max_daily_mg": 4000,
+      "interval_hours": 12,
+      "renal_adjust": true,
+      "hepatic_adjust": false,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "azathioprine",
+      "name": "硫唑嘌呤",
+      "english": "Azathioprine",
+      "category": "免疫抑制剂",
+      "class_detail": "经黄嘌呤氧化酶代谢为 6-巯基嘌呤，抑制嘌呤合成而发挥免疫抑制作用",
+      "indications": "器官移植抗排斥、类风湿关节炎、炎症性肠病、系统性红斑狼疮",
+      "common_dosage": "1-3mg/kg/日，分 1-2 次口服",
+      "route": "口服",
+      "pregnancy_category": "D",
+      "food_relation": "after_food",
+      "adverse_reactions": "骨髓抑制、肝毒性、胰腺炎、感染风险增加、远期肿瘤风险",
+      "precautions": "定期监测血常规与肝功能；出现感染征象及时就诊",
+      "contraindications": "妊娠期、严重骨髓抑制、活动性感染禁用",
+      "pediatric": "caution",
+      "notes": "与别嘌醇合用须减量至原剂量的 1/4，否则可致严重骨髓抑制",
+      "source": "药品说明书；免疫抑制剂临床应用指南",
+      "aliases": [
+        "依木兰",
+        "硫唑嘌呤片"
+      ],
+      "brand_names": [
+        "依木兰"
+      ],
+      "contraindicated_conditions": [
+        "妊娠",
+        "活动性感染/结核"
+      ],
+      "max_single_mg": 200,
+      "max_daily_mg": 300,
+      "interval_hours": 24,
+      "renal_adjust": true,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    },
+    {
+      "id": "ethinylestradiol",
+      "name": "炔雌醇",
+      "english": "Ethinylestradiol",
+      "category": "激素类 / 雌激素",
+      "class_detail": "人工合成雌激素，经 CYP3A4 代谢，为复方口服避孕药的主要成分",
+      "indications": "女性避孕、月经周期紊乱、痤疮（复方制剂）",
+      "common_dosage": "每日 1 片，连服 21 天后停药 7 天",
+      "route": "口服",
+      "pregnancy_category": "X",
+      "food_relation": "after_food",
+      "adverse_reactions": "血栓栓塞、血压升高、恶心、乳房胀痛、突破性出血",
+      "precautions": "35 岁以上吸烟女性血栓风险显著升高；手术前需停药",
+      "contraindications": "血栓性疾病史、乳腺癌、严重肝病、妊娠期禁用",
+      "pediatric": "caution",
+      "notes": "肝酶诱导剂可致避孕失败，需加用屏障避孕措施",
+      "source": "药品说明书；复方口服避孕药临床应用指南",
+      "aliases": [
+        "复方口服避孕药",
+        "炔雌醇片"
+      ],
+      "brand_names": [
+        "达英-35",
+        "优思明"
+      ],
+      "contraindicated_conditions": [
+        "肝病",
+        "心血管病史",
+        "妊娠"
+      ],
+      "max_single_mg": 0.035,
+      "max_daily_mg": 0.035,
+      "interval_hours": 24,
+      "renal_adjust": false,
+      "hepatic_adjust": true,
+      "updated": "2026-09-19"
+    }
+  ],
+  "interactions": [
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "warfarin",
+      "severity": "contra",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平强效诱导 CYP2C9 与 CYP3A4，加速华法林代谢，抗凝作用显著减弱。",
+      "recommendation": "避免合用；必须联用时改用不经 CYP 代谢的抗凝方案，并在停用利福平后重新滴定剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平同时诱导 CYP3A4 与 P-糖蛋白，使阿哌沙班血药浓度大幅下降。",
+      "recommendation": "避免合用；如需抗凝，考虑改用华法林并密切监测 INR。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "simvastatin",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导 CYP3A4 加速辛伐他汀代谢，降脂疗效明显降低。",
+      "recommendation": "联合期间他汀疗效可能不足，建议换用不经 CYP3A4 代谢的普伐他汀或瑞舒伐他汀。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "atorvastatin",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导 CYP3A4，降低阿托伐他汀暴露量。",
+      "recommendation": "监测血脂，必要时调整他汀剂量或换药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "ethinylestradiol",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导 CYP3A4 加速炔雌醇代谢，导致避孕失败。",
+      "recommendation": "服药期间及停药后 4 周内须加用屏障避孕措施。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "carbamazepine",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "两者互相影响代谢：利福平诱导卡马西平代谢，卡马西平亦诱导利福平代谢。",
+      "recommendation": "监测卡马西平血药浓度与疗效，必要时调整剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "midazolam",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平强烈诱导 CYP3A4，使咪达唑仑代谢加快、镇静作用显著减弱。",
+      "recommendation": "避免合用；确需镇静时改用不经 CYP3A4 代谢的药物并重新滴定剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "diazepam",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导肝药酶，加速地西泮代谢，镇静与抗惊厥作用减弱。",
+      "recommendation": "监测疗效，必要时调整剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "prednisone",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导 CYP3A4 加速泼尼松代谢，糖皮质激素疗效降低。",
+      "recommendation": "联合使用时应适当增加激素剂量，停用利福平后再减回。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "nifedipine",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导 CYP3A4，降低硝苯地平血药浓度，降压作用减弱。",
+      "recommendation": "监测血压，必要时调整降压方案。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "amlodipine",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导 CYP3A4 加速氨氯地平代谢，降压效果下降。",
+      "recommendation": "监测血压，必要时增加剂量或换用其他降压药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "omeprazole",
+      "severity": "mild",
+      "mechanism_class": "metabolism",
+      "mechanism": "利福平诱导 CYP2C19/3A4，加速奥美拉唑代谢，抑酸效果下降。",
+      "recommendation": "抑酸效果可能不足，必要时换用 H2 受体拮抗剂。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "clarithromycin",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "克拉霉素抑制 CYP3A4 与 P-糖蛋白，使阿哌沙班暴露量升高，出血风险显著增加。",
+      "recommendation": "避免合用；如必须抗感染，选用不影响 CYP3A4 的抗菌药（如阿奇霉素）。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "fluconazole",
+      "b": "apixaban",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "氟康唑抑制 CYP3A4，升高阿哌沙班血药浓度。",
+      "recommendation": "谨慎合用，密切观察出血征象，必要时减量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "carbamazepine",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "卡马西平强效诱导 CYP3A4 与 P-糖蛋白，显著降低阿哌沙班浓度，抗凝失败风险高。",
+      "recommendation": "避免合用；改用不依赖 CYP3A4 代谢的抗凝药并评估卒中风险。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "st_johns_wort",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "贯叶连翘（圣约翰草）诱导 CYP3A4 与 P-糖蛋白，降低阿哌沙班疗效。",
+      "recommendation": "避免合用；已服用者应告知医师并重新评估抗凝方案。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "clarithromycin",
+      "b": "ticagrelor",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "克拉霉素抑制 CYP3A4，显著升高替格瑞洛浓度，出血风险增加。",
+      "recommendation": "避免合用；如需抗感染可换用阿奇霉素等。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ticagrelor",
+      "b": "simvastatin",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "替格瑞洛抑制 CYP3A4，升高辛伐他汀浓度，肌病风险增加。",
+      "recommendation": "合用时辛伐他汀日剂量不应超过 40mg，并监测肌酸激酶。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "clarithromycin",
+      "b": "midazolam",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "克拉霉素抑制 CYP3A4，使咪达唑仑清除率大幅下降，镇静与呼吸抑制时间延长。",
+      "recommendation": "避免合用；确需镇静时减量并加强呼吸监测。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "fluconazole",
+      "b": "midazolam",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "氟康唑抑制 CYP3A4/2C19，显著延长咪达唑仑镇静作用。",
+      "recommendation": "避免合用或大幅减量，并延长监护时间。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "erythromycin",
+      "b": "midazolam",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "红霉素抑制 CYP3A4，升高咪达唑仑浓度，呼吸抑制风险增加。",
+      "recommendation": "避免合用；改用阿奇霉素或减量使用咪达唑仑。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "carbamazepine",
+      "b": "midazolam",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "卡马西平诱导 CYP3A4，减弱咪达唑仑镇静效果。",
+      "recommendation": "镇静效果可能不足，需重新滴定剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "clarithromycin",
+      "b": "tamsulosin",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "克拉霉素抑制 CYP3A4，升高坦索罗辛浓度，低血压与头晕风险增加。",
+      "recommendation": "谨慎合用，监测血压；必要时减少坦索罗辛剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "nifedipine",
+      "b": "simvastatin",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "硝苯地平抑制 CYP3A4，升高辛伐他汀浓度，肌病与横纹肌溶解风险增加。",
+      "recommendation": "合用时辛伐他汀日剂量不宜超过 20mg，监测肌痛与肌酸激酶。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "fluoxetine",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "氟西汀抑制 CYP2C9，升高华法林浓度；同时抑制血小板 5-羟色胺摄取，出血风险叠加。",
+      "recommendation": "密切监测 INR 与出血征象，必要时下调华法林剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "fluoxetine",
+      "b": "metoprolol",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "氟西汀强效抑制 CYP2D6，减慢美托洛尔代谢，可致心动过缓与低血压。",
+      "recommendation": "监测心率与血压，必要时减少美托洛尔剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "fluoxetine",
+      "b": "amitriptyline",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "氟西汀抑制 CYP2D6，显著升高阿米替林浓度，可致心律失常与中枢毒性。",
+      "recommendation": "监测阿米替林血药浓度与心电图，必要时大幅减量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "fluoxetine",
+      "b": "carbamazepine",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "氟西汀抑制 CYP3A4/2C19，升高卡马西平浓度，中毒风险增加。",
+      "recommendation": "监测卡马西平血药浓度与神经系统症状。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "isoniazid",
+      "b": "carbamazepine",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "异烟肼抑制 CYP2C19 与 CYP3A4，使卡马西平浓度升高，出现头晕、共济失调等中毒表现。",
+      "recommendation": "避免合用或减少卡马西平剂量，并监测血药浓度。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "isoniazid",
+      "b": "acetaminophen",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "异烟肼诱导 CYP2E1，使对乙酰氨基酚生成更多毒性代谢物 NAPQI，肝毒性显著增强。",
+      "recommendation": "限制对乙酰氨基酚日剂量不超过 2g，监测肝功能。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "valproate",
+      "b": "carbamazepine",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "丙戊酸抑制卡马西平环氧化物水解，使其活性代谢物蓄积；卡马西平又降低丙戊酸浓度。",
+      "recommendation": "避免合用；必须联用时监测两者血药浓度并调整剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "valproate",
+      "b": "warfarin",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "丙戊酸经 CYP2C9 竞争代谢并可影响血小板功能，增强华法林抗凝作用。",
+      "recommendation": "监测 INR，必要时下调华法林剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "meropenem",
+      "b": "valproate",
+      "severity": "contra",
+      "mechanism_class": "metabolism",
+      "mechanism": "碳青霉烯类显著抑制丙戊酸葡萄糖醛酸结合并减少其吸收，血药浓度可下降 60% 以上，导致癫痫失控。",
+      "recommendation": "禁止合用；改用其他抗癫痫药或选择非碳青霉烯类抗菌药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "azathioprine",
+      "b": "allopurinol",
+      "severity": "contra",
+      "mechanism_class": "metabolism",
+      "mechanism": "别嘌醇抑制黄嘌呤氧化酶，阻断硫唑嘌呤代谢清除，导致 6-巯基嘌呤蓄积而引发严重骨髓抑制。",
+      "recommendation": "避免合用；如无法避免，硫唑嘌呤须减量至原剂量的 1/4 并每周监测血常规。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ethinylestradiol",
+      "b": "carbamazepine",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "卡马西平诱导 CYP3A4，加速炔雌醇代谢，导致避孕失败并增加突破性出血。",
+      "recommendation": "加用屏障避孕措施，或改用非肝酶诱导的抗癫痫方案。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ethinylestradiol",
+      "b": "st_johns_wort",
+      "severity": "severe",
+      "mechanism_class": "metabolism",
+      "mechanism": "贯叶连翘诱导 CYP3A4 与 P-糖蛋白，显著降低炔雌醇暴露量，避孕失败率升高。",
+      "recommendation": "避免同服；已服用者须加用屏障避孕直到停药后 4 周。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "grapefruit",
+      "b": "nifedipine",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "葡萄柚汁抑制肠道 CYP3A4，升高硝苯地平血药浓度，可致血压过低与头痛。",
+      "recommendation": "服药期间避免饮用葡萄柚汁及其制品。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "grapefruit",
+      "b": "apixaban",
+      "severity": "mild",
+      "mechanism_class": "metabolism",
+      "mechanism": "葡萄柚汁抑制肠道 CYP3A4，轻度升高阿哌沙班暴露量。",
+      "recommendation": "避免大量饮用葡萄柚汁。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "linezolid",
+      "b": "fluoxetine",
+      "severity": "contra",
+      "mechanism_class": "synergy",
+      "mechanism": "利奈唑胺具弱单胺氧化酶抑制作用，与氟西汀合用可诱发 5-羟色胺综合征（高热、肌阵挛、意识障碍）。",
+      "recommendation": "禁止合用；停用氟西汀至少 5 周（氟西汀半衰期长）后方可使用利奈唑胺。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "tramadol",
+      "b": "fluoxetine",
+      "severity": "severe",
+      "mechanism_class": "synergy",
+      "mechanism": "曲马多与氟西汀均增强 5-羟色胺能传导，合用易致 5-羟色胺综合征，并降低曲马多镇痛效果。",
+      "recommendation": "避免合用；如必须使用，密切观察肌阵挛、发热与意识改变。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "tramadol",
+      "b": "amitriptyline",
+      "severity": "severe",
+      "mechanism_class": "synergy",
+      "mechanism": "两者均增强 5-羟色胺与去甲肾上腺素能传导，可诱发 5-羟色胺综合征并降低惊厥阈值。",
+      "recommendation": "避免合用；改用其他镇痛方案。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "morphine",
+      "b": "midazolam",
+      "severity": "severe",
+      "mechanism_class": "synergy",
+      "mechanism": "阿片类与苯二氮䓬类协同抑制中枢，显著增加呼吸抑制与低血压风险。",
+      "recommendation": "必须联用时降低两者剂量并持续监测呼吸与血氧。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "diazepam",
+      "b": "amitriptyline",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "苯二氮䓬类与三环类抗抑郁药协同抑制中枢，镇静与认知损害叠加。",
+      "recommendation": "避免同时使用；老年人尤其应减少剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "morphine",
+      "b": "amitriptyline",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "三环类可增强阿片类的镇痛与中枢抑制作用，并加重便秘与尿潴留。",
+      "recommendation": "监测镇静程度与呼吸频率，必要时减量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "metoprolol",
+      "b": "nifedipine",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "β 受体阻滞剂与二氢吡啶类钙拮抗剂协同降压，可致低血压与心动过缓。",
+      "recommendation": "联合使用时监测血压与心率，从小剂量开始。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "sildenafil",
+      "b": "tamsulosin",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "PDE5 抑制剂与 α1 受体阻滞剂均扩张血管，合用可致显著体位性低血压与晕厥。",
+      "recommendation": "两药服用间隔至少 4 小时，并告知患者缓慢起身。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "aspirin",
+      "b": "ticagrelor",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "抗血小板作用机制互补叠加，出血风险高于单药。",
+      "recommendation": "维持阿司匹林日剂量不超过 100mg，并评估出血风险与疗程。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "insulin",
+      "b": "empagliflozin",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "SGLT2 抑制剂促进尿糖排泄，与胰岛素协同降糖，低血糖风险增加。",
+      "recommendation": "联用时需下调胰岛素剂量并加强血糖监测。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "insulin",
+      "b": "pioglitazone",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "噻唑烷二酮类改善胰岛素敏感性，与胰岛素协同降糖，并加重水钠潴留。",
+      "recommendation": "监测体重、水肿与心衰征象，必要时减少胰岛素剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ibuprofen",
+      "b": "hydrochlorothiazide",
+      "severity": "moderate",
+      "mechanism_class": "antagonism",
+      "mechanism": "NSAID 抑制前列腺素合成，减少肾脏钠水排泄并引起水钠潴留，削弱噻嗪类降压与利尿效果。",
+      "recommendation": "监测血压与水肿；必要时改用对血压影响小的镇痛药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "glibenclamide",
+      "b": "hydrochlorothiazide",
+      "severity": "moderate",
+      "mechanism_class": "antagonism",
+      "mechanism": "噻嗪类利尿剂可致低钾并抑制胰岛素分泌，削弱磺脲类降糖效果。",
+      "recommendation": "监测血糖与血钾，必要时调整降糖方案。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "insulin",
+      "b": "hydrochlorothiazide",
+      "severity": "moderate",
+      "mechanism_class": "antagonism",
+      "mechanism": "噻嗪类利尿剂引起的低钾与高血糖可拮抗胰岛素的降糖作用。",
+      "recommendation": "监测血糖与电解质，必要时增加胰岛素剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "allopurinol",
+      "b": "hydrochlorothiazide",
+      "severity": "moderate",
+      "mechanism_class": "antagonism",
+      "mechanism": "噻嗪类减少尿酸排泄、升高血尿酸，拮抗别嘌醇的降尿酸疗效。",
+      "recommendation": "监测血尿酸；痛风患者尽量改用不影响尿酸的降压药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "calcium",
+      "b": "nifedipine",
+      "severity": "mild",
+      "mechanism_class": "antagonism",
+      "mechanism": "钙剂可部分拮抗二氢吡啶类钙拮抗剂的血管扩张作用。",
+      "recommendation": "错开服用时间并监测血压，必要时调整降压药剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "calcium",
+      "b": "doxycycline",
+      "severity": "moderate",
+      "mechanism_class": "absorption",
+      "mechanism": "钙离子与多西环素形成难溶性螯合物，显著降低其吸收，抗菌疗效下降。",
+      "recommendation": "两药服用间隔至少 2 小时，或改用不受金属离子影响的抗菌药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ferrous",
+      "b": "doxycycline",
+      "severity": "moderate",
+      "mechanism_class": "absorption",
+      "mechanism": "铁剂与多西环素形成螯合物，使多西环素吸收率大幅下降。",
+      "recommendation": "两药间隔至少 2-3 小时服用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "hydrotalcite",
+      "b": "doxycycline",
+      "severity": "moderate",
+      "mechanism_class": "absorption",
+      "mechanism": "含铝镁的抗酸剂与多西环素螯合，降低其吸收。",
+      "recommendation": "抗酸剂应在服用多西环素前 1 小时或后 2 小时使用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "smectite",
+      "b": "doxycycline",
+      "severity": "moderate",
+      "mechanism_class": "absorption",
+      "mechanism": "蒙脱石散具吸附作用，可减少多西环素吸收。",
+      "recommendation": "两药间隔至少 2 小时服用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "calcium",
+      "b": "azathioprine",
+      "severity": "mild",
+      "mechanism_class": "absorption",
+      "mechanism": "钙剂可能影响硫唑嘌呤的吸收速率。",
+      "recommendation": "错开服药时间，监测免疫抑制疗效。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "digoxin",
+      "b": "hydrochlorothiazide",
+      "severity": "severe",
+      "mechanism_class": "excretion",
+      "mechanism": "噻嗪类致低钾血症，使心肌对强心苷敏感性升高，易诱发洋地黄中毒与心律失常。",
+      "recommendation": "定期监测血钾与地高辛浓度，必要时补钾或联用保钾利尿剂。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "furosemide",
+      "b": "empagliflozin",
+      "severity": "moderate",
+      "mechanism_class": "excretion",
+      "mechanism": "两者均促进排钠利尿，合用可致血容量不足、低血压与肾前性肾功能下降。",
+      "recommendation": "监测血压、体重与肾功能，必要时减少袢利尿剂剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "spironolactone",
+      "b": "hydrochlorothiazide",
+      "severity": "mild",
+      "mechanism_class": "excretion",
+      "mechanism": "保钾与排钾利尿剂联用影响钾平衡，噻嗪类可减轻螺内酯的高钾风险，但也可能致低钾。",
+      "recommendation": "联用时监测血钾与肾功能。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "metformin",
+      "b": "empagliflozin",
+      "severity": "mild",
+      "mechanism_class": "excretion",
+      "mechanism": "两者均经肾脏排泄并影响容量状态，肾功能不全时乳酸酸中毒风险增加。",
+      "recommendation": "定期监测肾功能与乳酸水平，肾功能恶化时及时停药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "vancomycin",
+      "b": "gentamicin",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "两种药物均具肾毒性与耳毒性，合用时急性肾损伤与听力损害风险显著叠加。",
+      "recommendation": "尽量避免合用；必须联用时监测肾功能、听力与血药浓度，缩短疗程。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ibuprofen",
+      "b": "gentamicin",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "NSAID 减少肾血流，与氨基糖苷类肾毒性叠加，急性肾损伤风险显著增加。",
+      "recommendation": "避免合用；如需镇痛改用对乙酰氨基酚。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ibuprofen",
+      "b": "vancomycin",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "NSAID 降低肾灌注，加重万古霉素的肾毒性。",
+      "recommendation": "避免合用，或密切监测血肌酐与万古霉素谷浓度。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "furosemide",
+      "b": "gentamicin",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "袢利尿剂与氨基糖苷类均具耳毒性，合用可致不可逆听力损害，并加重肾毒性。",
+      "recommendation": "避免合用；如需利尿，改用其他利尿剂并监测听力与肾功能。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rifampicin",
+      "b": "isoniazid",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "两药均为肝毒性药物，联合抗结核治疗时药物性肝损伤风险显著升高。",
+      "recommendation": "按标准方案联用但需定期（至少每月）监测肝功能，出现乏力、黄疸立即停药就诊。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "aspirin",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "抗血小板与抗凝作用叠加，消化道与颅内出血风险显著升高。",
+      "recommendation": "仅在明确指征下联用，加用质子泵抑制剂保护胃黏膜，密切观察出血征象。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ibuprofen",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "NSAID 损伤胃黏膜并抑制血小板，与抗凝药合用显著增加消化道出血风险。",
+      "recommendation": "避免合用；如需镇痛改用对乙酰氨基酚。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "clopidogrel",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "抗血小板与抗凝联合治疗出血风险明显增加。",
+      "recommendation": "严格评估联合指征与疗程，监测血红蛋白与出血征象。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "aspirin",
+      "b": "enoxaparin",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "抗血小板与抗凝叠加，出血风险升高。",
+      "recommendation": "监测出血征象与血小板计数，必要时加用胃黏膜保护剂。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "clopidogrel",
+      "b": "enoxaparin",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "抗血小板与抗凝联合，出血风险显著增加。",
+      "recommendation": "仅在明确指征下联用并密切监测。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "aspirin",
+      "b": "valproate",
+      "severity": "moderate",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "丙戊酸可致血小板减少，与阿司匹林合用时出血倾向加重。",
+      "recommendation": "监测血常规与出血征象，必要时调整剂量。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "ondansetron",
+      "b": "amitriptyline",
+      "severity": "moderate",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "两者均可延长 QT 间期，合用增加尖端扭转型室速风险。",
+      "recommendation": "监测心电图与电解质，纠正低钾低镁。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "amiodarone",
+      "b": "amitriptyline",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "两药均延长 QT 间期，合用可诱发严重室性心律失常。",
+      "recommendation": "避免合用；必须联用时持续心电监护并监测血钾。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rivaroxaban",
+      "b": "apixaban",
+      "severity": "contra",
+      "mechanism_class": "duplication",
+      "mechanism": "两种直接 Xa 因子抑制剂属同类抗凝药，联用无额外获益且出血风险大幅增加。",
+      "recommendation": "禁止联用；更换抗凝药时须按方案衔接，不可重叠使用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "dabigatran",
+      "b": "apixaban",
+      "severity": "contra",
+      "mechanism_class": "duplication",
+      "mechanism": "两种 DOAC 属同类抗凝药，联用显著增加出血风险。",
+      "recommendation": "禁止联用，抗凝方案转换须遵循规范。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "warfarin",
+      "b": "apixaban",
+      "severity": "severe",
+      "mechanism_class": "duplication",
+      "mechanism": "华法林与直接 Xa 因子抑制剂重叠使用属重复抗凝，出血风险显著升高。",
+      "recommendation": "转换抗凝方案时须监测 INR，INR 降至 2.0 以下方可启动阿哌沙班。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rivaroxaban",
+      "b": "enoxaparin",
+      "severity": "severe",
+      "mechanism_class": "duplication",
+      "mechanism": "低分子肝素与直接 Xa 因子抑制剂作用靶点相同，属重复抗凝。",
+      "recommendation": "避免重叠使用；桥接治疗须按规定时间窗衔接。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "clopidogrel",
+      "b": "ticagrelor",
+      "severity": "contra",
+      "mechanism_class": "duplication",
+      "mechanism": "两种 P2Y12 受体拮抗剂属同类抗血小板药，联用出血风险剧增而无额外获益。",
+      "recommendation": "禁止联用；更换药物时直接替换，不得重叠。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "sertraline",
+      "b": "fluoxetine",
+      "severity": "severe",
+      "mechanism_class": "duplication",
+      "mechanism": "两种 SSRI 属同类抗抑郁药，联用增强 5-羟色胺能作用，易致 5-羟色胺综合征。",
+      "recommendation": "禁止联用；换药须先停用一种并经过清洗期。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "amlodipine",
+      "b": "nifedipine",
+      "severity": "moderate",
+      "mechanism_class": "duplication",
+      "mechanism": "两种二氢吡啶类钙拮抗剂属同类降压药，联用无协同获益且加重水肿与低血压。",
+      "recommendation": "避免同类联用，改用不同机制的降压药联合。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "furosemide",
+      "b": "hydrochlorothiazide",
+      "severity": "moderate",
+      "mechanism_class": "duplication",
+      "mechanism": "两种利尿剂联用属重复利尿，可致严重电解质紊乱与血容量不足。",
+      "recommendation": "一般不同时使用；必须联用时严密监测电解质与肾功能。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "diazepam",
+      "b": "midazolam",
+      "severity": "severe",
+      "mechanism_class": "duplication",
+      "mechanism": "两种苯二氮䓬类属同类镇静药，联用显著增加呼吸抑制与过度镇静风险。",
+      "recommendation": "禁止联用；如需更换应停用前者后再启用后者。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "estazolam",
+      "b": "midazolam",
+      "severity": "severe",
+      "mechanism_class": "duplication",
+      "mechanism": "两种苯二氮䓬类联用，中枢抑制与呼吸抑制风险叠加。",
+      "recommendation": "禁止联用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-drug",
+      "a": "rosuvastatin",
+      "b": "simvastatin",
+      "severity": "moderate",
+      "mechanism_class": "duplication",
+      "mechanism": "两种他汀属同类调脂药，联用增加肌病与肝毒性风险而无额外降脂获益。",
+      "recommendation": "避免同类他汀联用，必要时改用他汀联合依折麦布。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "doxycycline",
+      "b": "乳制品/含钙食物",
+      "severity": "moderate",
+      "mechanism_class": "absorption",
+      "mechanism": "乳制品中的钙离子与多西环素螯合，显著降低其吸收。",
+      "recommendation": "服药前后 2 小时内避免食用乳制品，或用温水送服并错开时间。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "doxycycline",
+      "b": "含钙/镁/铁食物",
+      "severity": "moderate",
+      "mechanism_class": "absorption",
+      "mechanism": "食物中的钙、镁、铁与多西环素形成难溶螯合物，减少吸收。",
+      "recommendation": "与含矿物质丰富的食物间隔 2 小时以上服用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "rifampicin",
+      "b": "酒精",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "酒精与利福平均具肝毒性，同服显著增加药物性肝损伤风险。",
+      "recommendation": "服药期间严格禁酒，并定期监测肝功能。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "isoniazid",
+      "b": "酒精",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "酒精诱导肝药酶并加重异烟肼肝毒性，同时增加周围神经炎风险。",
+      "recommendation": "服药期间严格禁酒。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "valproate",
+      "b": "酒精",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "酒精与丙戊酸均抑制中枢并可致肝损伤，同服加重镇静与肝毒性。",
+      "recommendation": "服药期间避免饮酒。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "midazolam",
+      "b": "酒精",
+      "severity": "severe",
+      "mechanism_class": "synergy",
+      "mechanism": "酒精与咪达唑仑协同抑制中枢，可致严重呼吸抑制与过度镇静。",
+      "recommendation": "用药期间及停药后 24 小时内禁止饮酒。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "amitriptyline",
+      "b": "酒精",
+      "severity": "severe",
+      "mechanism_class": "synergy",
+      "mechanism": "酒精与三环类抗抑郁药协同抑制中枢，加重镇静、认知损害与体位性低血压。",
+      "recommendation": "服药期间避免饮酒。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "fluoxetine",
+      "b": "酒精",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "酒精可加重氟西汀的中枢抑制与判断力损害。",
+      "recommendation": "服药期间避免饮酒。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "hydrochlorothiazide",
+      "b": "酒精",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "酒精与噻嗪类利尿剂均扩张血管，可致体位性低血压。",
+      "recommendation": "服药期间限制饮酒，起身宜缓慢。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "grapefruit",
+      "b": "nifedipine",
+      "severity": "moderate",
+      "mechanism_class": "metabolism",
+      "mechanism": "葡萄柚汁抑制肠道 CYP3A4，升高硝苯地平血药浓度。",
+      "recommendation": "服药期间避免饮用葡萄柚汁及其制品。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-food",
+      "a": "tamsulosin",
+      "b": "高酪胺食物(陈年奶酪/腌肉)",
+      "severity": "mild",
+      "mechanism_class": "synergy",
+      "mechanism": "α 受体阻滞剂与高酪胺食物同服可能加重低血压反应。",
+      "recommendation": "服药期间注意监测血压，避免大量摄入高酪胺食物。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "apixaban",
+      "b": "活动性溃疡/出血",
+      "severity": "contra",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "存在活动性出血或溃疡时使用抗凝药可致致命性出血。",
+      "recommendation": "禁用；须先控制出血与溃疡，再评估抗凝指征。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "enoxaparin",
+      "b": "活动性溃疡/出血",
+      "severity": "contra",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "活动性出血时使用抗凝药可加重出血。",
+      "recommendation": "禁用；待出血控制后重新评估。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "valproate",
+      "b": "肝病",
+      "severity": "contra",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "丙戊酸经肝脏代谢且具肝毒性，肝功能不全者使用可致肝衰竭。",
+      "recommendation": "禁用；改用经肾排泄的抗癫痫药如左乙拉西坦。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "rifampicin",
+      "b": "肝病",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "利福平具肝毒性并经肝代谢，肝功能不全者使用可致肝损伤加重。",
+      "recommendation": "慎用或减量，密切监测肝功能；活动性肝病避免使用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "isoniazid",
+      "b": "肝病",
+      "severity": "severe",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "异烟肼具肝毒性，肝功能不全者药物性肝损伤风险显著升高。",
+      "recommendation": "慎用并密切监测肝功能，出现黄疸立即停药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "pioglitazone",
+      "b": "慢性心力衰竭",
+      "severity": "contra",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "吡格列酮致水钠潴留，可诱发或加重心力衰竭。",
+      "recommendation": "禁用；改用 SGLT2 抑制剂等对心衰有益或中性的降糖药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "hydrochlorothiazide",
+      "b": "痛风/高尿酸",
+      "severity": "moderate",
+      "mechanism_class": "excretion",
+      "mechanism": "噻嗪类减少尿酸排泄，可诱发痛风急性发作。",
+      "recommendation": "痛风患者尽量避免使用；改用氯沙坦或钙拮抗剂等降压药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "hydrochlorothiazide",
+      "b": "肾功能不全",
+      "severity": "moderate",
+      "mechanism_class": "excretion",
+      "mechanism": "肾功能不全时噻嗪类利尿效果下降且电解质紊乱风险升高。",
+      "recommendation": "重度肾功能不全（eGFR<30）应改用袢利尿剂，并监测电解质。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "vancomycin",
+      "b": "肾功能不全",
+      "severity": "severe",
+      "mechanism_class": "excretion",
+      "mechanism": "万古霉素经肾排泄且具肾毒性，肾功能不全时易蓄积中毒。",
+      "recommendation": "按肌酐清除率调整剂量并监测谷浓度，避免与其他肾毒性药物联用。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "gentamicin",
+      "b": "肾功能不全",
+      "severity": "severe",
+      "mechanism_class": "excretion",
+      "mechanism": "氨基糖苷类经肾排泄并具肾毒性，肾功能不全时蓄积加重肾损伤与耳毒性。",
+      "recommendation": "尽量避免使用；必须使用时按肌酐清除率减量并监测血药浓度。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "fluoxetine",
+      "b": "癫痫/惊厥史",
+      "severity": "moderate",
+      "mechanism_class": "synergy",
+      "mechanism": "氟西汀可降低惊厥阈值，癫痫患者使用可能诱发发作。",
+      "recommendation": "慎用并控制剂量，确保抗癫痫治疗充分。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "amitriptyline",
+      "b": "青光眼",
+      "severity": "contra",
+      "mechanism_class": "antagonism",
+      "mechanism": "三环类的抗胆碱作用可升高眼压，诱发急性闭角型青光眼发作。",
+      "recommendation": "禁用；改用抗胆碱作用弱的抗抑郁药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "midazolam",
+      "b": "睡眠呼吸暂停",
+      "severity": "contra",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "苯二氮䓬类抑制呼吸中枢，睡眠呼吸暂停患者使用可致夜间严重低氧。",
+      "recommendation": "禁用；确需镇静时选择对呼吸抑制小的方案并加强监护。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "doxycycline",
+      "b": "妊娠",
+      "severity": "contra",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "四环素类可沉积于胎儿骨骼与牙齿，导致牙齿黄染与骨骼发育异常。",
+      "recommendation": "妊娠期禁用；改用青霉素类或大环内酯类等安全抗菌药。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    },
+    {
+      "type": "drug-disease",
+      "a": "ethinylestradiol",
+      "b": "心血管病史",
+      "severity": "contra",
+      "mechanism_class": "toxicity_additive",
+      "mechanism": "雌激素增加血栓形成风险，有心血管病史者使用可致血栓事件。",
+      "recommendation": "禁用；改用非激素类避孕方式。",
+      "source": "药品说明书；临床用药指南（自主整理）",
+      "updated": "2026-09-19"
+    }
+  ],
+  "deleted_drugs": [],
+  "deleted_interactions": [],
+  "audit": [
+    {
+      "ts": "2026-09-19",
+      "actor": "seed",
+      "op": "import",
+      "mode": "merge",
+      "drugs": 20,
+      "interactions": 113
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "seed",
+      "op": "import",
+      "mode": "merge",
+      "drugs": 0,
+      "interactions": 0
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "live_check"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_interaction",
+      "target": "drug-drug__live_check__warfarin"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "delete_drug",
+      "target": "live_check",
+      "cascaded": [
+        "drug-drug__live_check__warfarin"
+      ]
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "live_check"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "repro",
+      "op": "create_drug",
+      "target": "repro_check"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "repro",
+      "op": "delete_drug",
+      "target": "repro_check",
+      "cascaded": []
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "repro_api"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "repro",
+      "op": "delete_drug",
+      "target": "repro_api",
+      "cascaded": []
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "live_check"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "live_check"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "live_check"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "e2e_drug"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_interaction",
+      "target": "drug-drug__e2e_drug__warfarin"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "delete_drug",
+      "target": "e2e_drug",
+      "cascaded": [
+        "drug-drug__e2e_drug__warfarin"
+      ]
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "e2e_drug"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "delete_drug",
+      "target": "e2e_drug",
+      "cascaded": []
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "demo_drug"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_interaction",
+      "target": "drug-drug__demo_drug__warfarin"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "delete_drug",
+      "target": "demo_drug",
+      "cascaded": [
+        "drug-drug__demo_drug__warfarin"
+      ]
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_drug",
+      "target": "demo_drug"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "create_interaction",
+      "target": "drug-drug__demo_drug__warfarin"
+    },
+    {
+      "ts": "2026-09-19",
+      "actor": "api",
+      "op": "delete_drug",
+      "target": "demo_drug",
+      "cascaded": [
+        "drug-drug__demo_drug__warfarin"
+      ]
+    }
+  ]
+}

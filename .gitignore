@@ -1,0 +1,10 @@
+# MedSafe 项目忽略项
+medsafe/medsafe.db
+medsafe/*.db
+medsafe/gate_report.json
+__pycache__/
+*.pyc
+*.log
+.workbuddy/
+.DS_Store
+Thumbs.db
