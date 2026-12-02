@@ -53,6 +53,23 @@ def _top_severity_text(result: Any) -> str:
     return ""
 
 
+def _summary_notes_as_dicts(result: Any) -> List[Dict[str, Any]]:
+    """把合并同类项后的患者用药总结表转为字典列表。
+
+    ``ReviewResult.summary_notes`` 的元素是 ``SummaryNote``，
+    其 ``to_dict()`` 已把枚举转成中文 value，直接复用即可。
+    """
+    notes = getattr(result, "summary_notes", []) or []
+    out: List[Dict[str, Any]] = []
+    for n in notes:
+        fn = getattr(n, "to_dict", None)
+        if callable(fn):
+            out.append(fn())
+        else:
+            out.append({"text": str(n)})
+    return out
+
+
 def export_json(result: Any, patient: Any = None, **kwargs: Any) -> str:
     """导出为 JSON 字符串。
 
@@ -66,6 +83,7 @@ def export_json(result: Any, patient: Any = None, **kwargs: Any) -> str:
         "patient": _patient_dict(patient),
         "highest_severity": _top_severity_text(result),
         "summary": _summary_text(result),
+        "summary_notes": _summary_notes_as_dicts(result),
         "findings": _findings_as_dicts(result),
     }
     kwargs.setdefault("ensure_ascii", False)
@@ -122,6 +140,16 @@ def export_markdown(result: Any, patient: Any = None) -> str:
     if summary:
         lines.append(f"**汇总**：{summary}")
     lines.append("")
+    notes = _summary_notes_as_dicts(result)
+    if notes:
+        lines += ["## 患者用药总结表（同类注意事项已合并）", "",
+                  "| # | 注意事项 | 涉及药品 | 等级 |", "|---|---|---|---|"]
+        for i, n in enumerate(notes, 1):
+            lines.append(
+                f"| {i} | {n.get('text', '')} | "
+                f"{'、'.join(n.get('drugs') or []) or '—'} | {n.get('severity', '')} |"
+            )
+        lines.append("")
     for f in _findings_as_dicts(result):
         lines.append(f"- **[{f['severity']}]** {f['title']}（{f['category']}）")
         if f["detail"]:

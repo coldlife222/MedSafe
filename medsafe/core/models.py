@@ -122,11 +122,45 @@ class Finding:
 
 
 @dataclass
+class SummaryNote:
+    """患者用药总结表中的一条注意事项（已合并同类项）。
+
+    同一种注意事项（如「禁酒」）在多个药品、多个审查维度里重复出现时，
+    只保留一条，通过 ``drugs`` 汇总涉及药品、``sources`` 汇总来源维度，
+    ``count`` 记录被合并掉的原始条目数。
+    """
+
+    key: str  # 归并键：规则键（alcohol/driving…）或兜底文本归一化键
+    group: str  # 分组：用法 / 饮食 / 生活 / 监测 / 风险
+    text: str  # 给患者看的整句话
+    severity: Severity = Severity.INFO
+    drugs: List[str] = field(default_factory=list)
+    sources: List[str] = field(default_factory=list)
+    count: int = 1
+    # 合并来源明细：每项 {"drugs": [药名...], "source": 来源维度, "text": 原始条文}
+    items: List[dict] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return {
+            "key": self.key,
+            "group": self.group,
+            "text": self.text,
+            "severity": self.severity.value,
+            "drugs": self.drugs,
+            "sources": self.sources,
+            "count": self.count,
+            "items": self.items,
+        }
+
+
+@dataclass
 class ReviewResult:
     """一次完整审查的结果集合。"""
 
     findings: List[Finding] = field(default_factory=list)
     schedule_hints: List[str] = field(default_factory=list)
+    # 合并同类项后的患者用药总结表（见 core.summary）
+    summary_notes: List[SummaryNote] = field(default_factory=list)
 
     def add(self, f: Finding) -> None:
         self.findings.append(f)

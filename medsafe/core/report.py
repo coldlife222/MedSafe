@@ -51,6 +51,32 @@ def _rx_lines(items: List[PrescriptionItem]) -> List[str]:
     return out
 
 
+def _summary_table(result: ReviewResult) -> str:
+    """患者用药总结表：已合并同类项的注意事项，按等级着色。"""
+    notes = getattr(result, "summary_notes", None) or []
+    if not notes:
+        return '<p class="ok">暂无需特别提示的用药注意事项。</p>'
+    rows = []
+    for i, n in enumerate(notes, 1):
+        color = _SEV_COLOR.get(n.severity, "#333")
+        drugs = "、".join(n.drugs) if n.drugs else "—"
+        rows.append(
+            "<tr>"
+            f'<td class="idx">{i}</td>'
+            f'<td><b>{_esc(n.text)}</b></td>'
+            f'<td>{_esc(drugs)}</td>'
+            f'<td><span class="sev" style="background:{color}">{_esc(n.severity.value)}</span></td>'
+            "</tr>"
+        )
+    return (
+        '<table class="sumtbl"><thead><tr>'
+        "<th>#</th><th>注意事项</th><th>涉及药品</th><th>等级</th>"
+        "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
+        '<p class="tip">表中同一类注意事项已合并为一条，涉及多个药品时统一提示，'
+        "避免重复阅读。</p>"
+    )
+
+
 def build_html(patient: Patient, items: List[PrescriptionItem], result: ReviewResult, kb=None) -> str:
     rx = _rx_lines(items)
     rx_html = "".join(f"<li>{_esc(x)}</li>" for x in rx) or "<li>无</li>"
@@ -97,6 +123,12 @@ def build_html(patient: Patient, items: List[PrescriptionItem], result: ReviewRe
   .rec {{ font-size:13px; color:#0d47a1; }}
   .verdict {{ font-size:15px; font-weight:700; padding:10px 14px; border-radius:8px; color:#fff; background:{top_color}; }}
   .ok {{ color:#2e7d32; }}
+  .sumtbl {{ width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }}
+  .sumtbl th {{ background:#eef3fb; color:#1565c0; text-align:left; padding:8px 10px; border:1px solid #d8e3f3; font-size:12px; }}
+  .sumtbl td {{ padding:8px 10px; border:1px solid #e6e6e6; vertical-align:top; }}
+  .sumtbl .idx {{ width:34px; color:#888; }}
+  .sumtbl .sev {{ color:#fff; font-size:11px; padding:2px 8px; border-radius:10px; white-space:nowrap; }}
+  .tip {{ font-size:12px; color:#777; margin-top:6px; }}
   @media print {{ body {{ margin:0; }} .noprint {{ display:none; }} }}
 </style></head>
 <body>
@@ -106,9 +138,11 @@ def build_html(patient: Patient, items: List[PrescriptionItem], result: ReviewRe
 <ul>{rx_html}</ul>
 <h2>二、总体结论</h2>
 <div class="verdict">最高风险等级：{_esc(top.value)}　|　{_esc(summary)}</div>
-<h2>三、分项审查发现</h2>
+<h2>三、患者用药总结表（同类注意事项已合并）</h2>
+{_summary_table(result)}
+<h2>四、分项审查发现</h2>
 {rows_html}
-<h2>四、个体化用药时间安排</h2>
+<h2>五、个体化用药时间安排</h2>
 <ul>{hints}</ul>
 <p style="font-size:12px;color:#888;margin-top:24px;border-top:1px solid #ddd;padding-top:8px;">
   免责声明：本报告由 MedSafe 处方智能审查台依据本地知识库自动生成，仅供用药安全参考，
@@ -126,6 +160,14 @@ def build_text(patient: Patient, items: List[PrescriptionItem], result: ReviewRe
         lines.append("  " + x)
     lines.append("")
     lines.append(f"总体结论：最高风险等级【{result.top_severity().value}】 {result.summary_line()}")
+    lines.append("")
+    lines.append("患者用药总结表（同类注意事项已合并）：")
+    notes = getattr(result, "summary_notes", None) or []
+    if not notes:
+        lines.append("  暂无需特别提示的用药注意事项。")
+    for i, n in enumerate(notes, 1):
+        drugs = "、".join(n.drugs) if n.drugs else "—"
+        lines.append(f"  {i}. 【{n.severity.value}】{n.text}（涉及：{drugs}）")
     lines.append("")
     lines.append("分项审查发现：")
     if not result.findings:

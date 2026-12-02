@@ -18,6 +18,7 @@ from .models import (
 )
 from .data_loader import KnowledgeBase
 from .checks import interaction, dosage, contraindication, duplication, timing
+from .summary import build_summary
 
 
 def patient_from_payload(p: Optional[dict]) -> Patient:
@@ -117,6 +118,8 @@ def run_review(patient: Patient, items: List[PrescriptionItem], kb: KnowledgeBas
     contraindication.run(patient, items, kb, result)
     duplication.run(patient, items, kb, result)
     timing.run(patient, items, kb, result)
+    # 五维跑完之后再归并：总结表需要拿到全部发现才能合并同类项
+    result.summary_notes = build_summary(patient, items, kb, result)
     return result
 
 
