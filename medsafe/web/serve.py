@@ -125,6 +125,7 @@ def _run(payload: dict, kb=None) -> dict:
         "parsed": parsed,
         "findings": [f.to_dict() for f in findings],
         "schedule_hints": result.schedule_hints,
+        "summary_notes": [n.to_dict() for n in result.summary_notes],
         "by_category": {k: len(v) for k, v in result.by_category().items()},
     }
 
