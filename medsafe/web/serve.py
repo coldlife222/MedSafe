@@ -199,6 +199,7 @@ def _stats(kb=None) -> dict:
     db = None
     try:
         from db import MedSafeDB, DEFAULT_DB_PATH
+
         db = MedSafeDB(DEFAULT_DB_PATH)
         db_drugs = db.count_drugs()
         db_inter = db.count_interactions()
@@ -414,13 +415,29 @@ class Handler(BaseHTTPRequestHandler):
     do_OPTIONS = _unsupported_method
 
 
+class _MedSafeServer(ThreadingHTTPServer):
+    """屏蔽客户端主动断连造成的堆栈噪音。
+
+    测试与高并发下，客户端在响应写出前断开连接会触发
+    ``ConnectionResetError``（WinError 10054）/``BrokenPipeError``/``TimeoutError``，
+    标准库默认 ``handle_error`` 会打印整段堆栈。这属于正常网络现象而非
+    服务端缺陷，予以静默；其余异常仍按默认行为输出，便于定位真实问题。
+    """
+
+    def handle_error(self, request, client_address):  # noqa: D102
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (ConnectionResetError, BrokenPipeError, TimeoutError)):
+            return
+        super().handle_error(request, client_address)
+
+
 def create_server(host: str = DEFAULT_HOST, port: int = 8000,
                   handler=None) -> ThreadingHTTPServer:
     """构建 HTTP 服务实例（供 run() 与测试/基准复用）。
 
     测试传 ``port=0`` 由内核分配空闲端口，避免固定端口冲突。
     """
-    return ThreadingHTTPServer((host, port), handler or Handler)
+    return _MedSafeServer((host, port), handler or Handler)
 
 
 def run(port: int = 8000, open_browser: bool = True, host: str = DEFAULT_HOST):

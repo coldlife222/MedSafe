@@ -363,7 +363,7 @@ curl "http://127.0.0.1:8000/api/v1/interactions/query?drugs=aspirin,warfarin,辛
 
 | format | Content-Type | 用途 |
 | --- | --- | --- |
-| `json`（默认） | `application/json` | 机器可读；含患者个体化参数、最高风险等级、汇总与逐条发现 |
+| `json`（默认） | `application/json` | 机器可读；含患者个体化参数、最高风险等级、汇总、逐条发现与患者总结表 `summary_notes`（含合并明细 `items`） |
 | `csv` | `text/csv` | 用电子表格汇总统计；表头为 `severity,category,title,detail,recommendation,drugs` |
 | `markdown` | `text/markdown` | 便于粘贴进病历或随访记录 |
 
@@ -493,10 +493,12 @@ QPS 按「固定窗口内完成请求数 ÷ 窗口秒数」计算。
 | POST | `/api/review` | 五维审查 |
 | POST | `/api/report` | 返回可打印 HTML 报告 |
 
-两处**纯加法**改动（不破坏既有客户端）：
+三处**纯加法**改动（不破坏既有客户端）：
 
 - `/api/kb` 响应新增 `revision` 字段；
-- 相互作用卡片新增 `mechanism_class` 与 `mechanism_class_label` 字段。
+- 相互作用卡片新增 `mechanism_class` 与 `mechanism_class_label` 字段；
+- `POST /api/review` 响应新增 `summary_notes`（患者用药总结表：同类注意事项已合并，
+  每项含 `key / group / text / severity / drugs / sources / count / items`）。
 
 旧路径的 404 仍返回 `{"error": "not found"}`（**无** `ok` 字段），保持 1.0 兼容行为；
 `/api/v1` 一律使用第二节的完整信封。
@@ -520,28 +522,32 @@ python -m unittest discover -s tests -t . -v
 | `test_api_query.py` | 26 | 多药组合、分类、导入导出、统计 |
 | `test_legacy_compat.py` | 16 | 旧接口回归守卫、CLI 自检入口、HTTP/1.1 连接复用 |
 | `test_modules_wiring.py` | 25 | 多格式导出、审查前参数校验、严重度常量单一取值来源 |
+| `test_summary.py` | 11 | 患者总结表：规则归并、严重度取最高、来源双通道、合并明细可追溯 |
 | `test_bench.py` | 3 | 性能基准（默认跳过） |
 
-共 **187 项**（184 项功能测试 + 3 项性能基准）。执行 `unittest discover` 默认跳过基准，
-汇总行显示 `Ran 184 tests`（基准类在 `setUpClass` 阶段整体跳过）。
+共 **198 项**（195 项功能测试 + 3 项性能基准）。执行 `unittest discover` 默认跳过基准，
+汇总行显示 `Ran 195 tests`（两个基准测试类在 `setUpClass` 阶段整体跳过）。
 
 测试全部在临时工作区进行，**不会触碰真实的 `data/` 与 `medsafe.db`**。
 
 ---
 
-## 十、辅助脚本
+## 十、文档一致性维护
 
-位于项目根的 `.shots/`（不属于运行时依赖）：
+本仓库不附带文档核对脚本：早期 `.shots/` 目录下的 `audit.py`、`demo_e2e.py`、
+`test_frontend_refresh.py`、`seed_user_kb.py`、`etl_db.py`、`make_shots.py`
+已随软著申请流程一并移除，不再可用。
 
-| 脚本 | 用途 |
-| --- | --- |
-| `audit.py` | 文档一致性核对：把 README / API.md / 设计说明书中声明的行数、文件数、药品与规则数、作用类型分布、路由数、测试数逐项与代码实际状态比对 |
-| `demo_e2e.py` | 端到端演示：驱动真实服务走「审查 → 导出报告/CSV → 接口新增药品与规则 → 验证新药进入审查 → 级联删除回滚 → 核对规模复原」，需先启动 `main.py --web <端口>` |
-| `test_frontend_refresh.py` | 用 Edge headless 在真实浏览器中验证「知识库变更后前端自动刷新」（该行为无法用 unittest 覆盖） |
-| `seed_user_kb.py` | 一次性数据种子：把新增药品与相互作用经 `import_records` 写入 `data/user_kb.json` 并镜像到 SQLite |
-| `etl_db.py` | 用软件自身的 `upsert_*` 接口把 JSON 知识库导入 SQLite |
-| `make_shots.py` | 抓取界面真实运行截图，供软著文档使用 |
+改动代码或知识库后，用下面几条命令即可核对本文档的数字口径：
 
-> 修改源码或知识库后，建议运行 `python .shots/audit.py` 确认文档陈述未失真。
+```bash
+cd medsafe
+python -m unittest discover -s tests -t .      # 测试数量与结果（应为 Ran 195 tests）
+```
+
+```bash
+curl "http://127.0.0.1:8000/api/v1/stats"      # 药品 / 相互作用计数（96 / 273）
+curl "http://127.0.0.1:8000/api/v1/routes"     # 实际路由清单，与第四节逐条比对
+```
 
 > 免责声明：本软件仅供用药安全辅助参考，不能替代执业医师/药师的专业判断。

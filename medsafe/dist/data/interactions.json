@@ -1,0 +1,1163 @@
+{
+  "version": "2.0.0",
+  "description": "MedSafe 处方智能审查台 —— 本地药物相互作用规则库（按严重度分级，覆盖药物-药物/药物-食物/药物-疾病三类）。每条含 type/severity/mechanism/recommendation/source/updated。",
+  "updated": "2026-07-24",
+  "severity_levels": {
+    "contra": "禁忌合用（可能危及生命，必须避免）",
+    "severe": "严重相互作用（需密切监测或调整方案）",
+    "moderate": "中等相互作用（建议调整剂量或加强监测）",
+    "mild": "轻度相互作用（通常可接受，注意随访）"
+  },
+  "interactions": [
+    {
+      "type": "drug_drug",
+      "a": "aspirin",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism": "抗血小板与抗凝叠加，显著升高出血风险。",
+      "recommendation": "避免长期合用；如必须合用，加强 INR 与出血征象监测，考虑胃黏膜保护。",
+      "source": "UpToDate 临床顾问；药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "aspirin",
+      "b": "ibuprofen",
+      "severity": "moderate",
+      "mechanism": "布洛芬竞争 COX 位点，削弱阿司匹林心血管保护并增加胃肠损伤。",
+      "recommendation": "需NSAID时优先选对乙酰氨基酚；若必须用布洛芬，与阿司匹林间隔至少2小时或在医生指导下的方案。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "warfarin",
+      "b": "levofloxacin",
+      "severity": "severe",
+      "mechanism": "喹诺酮类可升高华法林抗凝活性，使 INR 明显上升。",
+      "recommendation": "合用时监测 INR，必要时调整华法林剂量；关注出血表现。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "warfarin",
+      "b": "phenobarbital",
+      "severity": "moderate",
+      "mechanism": "苯巴比妥诱导肝酶，加速华法林代谢，降低抗凝效果。",
+      "recommendation": "监测 INR，华法林可能需增量；不可擅自停药。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "warfarin",
+      "b": "acetaminophen",
+      "severity": "moderate",
+      "mechanism": "长期大剂量对乙酰氨基酚可升高 INR。",
+      "recommendation": "限制对乙酰氨基酚日剂量，定期监测 INR。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "simvastatin",
+      "b": "amlodipine",
+      "severity": "moderate",
+      "mechanism": "氨氯地平抑制辛伐他汀代谢，增加肌病风险。",
+      "recommendation": "辛伐他汀日剂量不超过 20mg；关注肌痛、肌酸激酶。",
+      "source": "药品说明书；FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "digoxin",
+      "b": "spironolactone",
+      "severity": "severe",
+      "mechanism": "螺内酯减少地高辛肾脏清除，升高其血药浓度致中毒。",
+      "recommendation": "监测地高辛血药浓度，必要时减量；观察心律失常、恶心。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "digoxin",
+      "b": "azithromycin",
+      "severity": "moderate",
+      "mechanism": "阿奇霉素可升高地高辛血浓度。",
+      "recommendation": "监测地高辛浓度，注意中毒征象。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "digoxin",
+      "b": "metoprolol",
+      "severity": "moderate",
+      "mechanism": "两者均减慢房室传导，合用可致过度心动过缓/传导阻滞。",
+      "recommendation": "合用时监测心率与心电图，注意头晕、晕厥。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "sildenafil",
+      "b": "nitroglycerin",
+      "severity": "contra",
+      "mechanism": "PDE5 抑制剂与硝酸酯类协同扩张血管，致灾难性低血压。",
+      "recommendation": "绝对禁止合用；24小时内使用西地那非者禁用硝酸甘油。",
+      "source": "药品说明书；心血管指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "morphine",
+      "b": "diazepam",
+      "severity": "severe",
+      "mechanism": "阿片类与苯二氮䓬类中枢抑制叠加，可致致命呼吸抑制。",
+      "recommendation": "避免合用；如必须，最低有效剂量并监测呼吸。",
+      "source": "CDC 阿片安全用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "omeprazole",
+      "b": "clopidogrel",
+      "severity": "moderate",
+      "mechanism": "奥美拉唑抑制 CYP2C19，降低氯吡格雷活化与抗血小板疗效。",
+      "recommendation": "优先选用泮托拉唑或雷贝拉唑；如用奥美拉唑需关注血栓风险。",
+      "source": "UpToDate 临床顾问；FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "ibuprofen",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism": "NSAID 干扰血小板并损胃黏膜，与华法林合用出血风险高。",
+      "recommendation": "尽量避免；镇痛优选对乙酰氨基酚。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "clopidogrel",
+      "b": "aspirin",
+      "severity": "mild",
+      "mechanism": "双抗血小板，出血风险略增但常用于二级预防。",
+      "recommendation": "属常用联合方案，注意出血监测即可。",
+      "source": "抗血小板治疗专家共识",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "spironolactone",
+      "b": "potassium",
+      "severity": "moderate",
+      "mechanism": "保钾利尿剂与补钾叠加，致高钾血症。",
+      "recommendation": "监测血钾与肾功能，通常避免额外补钾。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "metformin",
+      "b": "insulin",
+      "severity": "mild",
+      "mechanism": "机制互补降糖，低血糖风险主要来自胰岛素。",
+      "recommendation": "常规联合，注意个体血糖监测。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "atorvastatin",
+      "b": "amlodipine",
+      "severity": "moderate",
+      "mechanism": "氨氯地平抑制 CYP3A4，升高阿托伐他汀浓度，增加肌病风险。",
+      "recommendation": "阿托伐他汀日剂量不超过 40mg；监测肌痛与肌酸激酶。",
+      "source": "FDA 标签；药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "atorvastatin",
+      "b": "amiodarone",
+      "severity": "moderate",
+      "mechanism": "胺碘酮抑制 CYP3A4，升高阿托伐他汀浓度。",
+      "recommendation": "阿托伐他汀日剂量不超过 40mg；监测肌病与肝功能。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "atorvastatin",
+      "b": "warfarin",
+      "severity": "moderate",
+      "mechanism": "他汀类可轻度增强华法林抗凝，使 INR 升高。",
+      "recommendation": "启用或调整他汀时监测 INR，必要时减量华法林。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "captopril",
+      "b": "spironolactone",
+      "severity": "severe",
+      "mechanism": "ACEI 与保钾利尿剂均减少钾排泄，叠加致高钾血症。",
+      "recommendation": "监测血钾与肾功能；必要时减量或换用排钾利尿。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "captopril",
+      "b": "potassium",
+      "severity": "severe",
+      "mechanism": "ACEI 减少钾排泄，与补钾叠加致高钾血症。",
+      "recommendation": "避免常规补钾；必须时小量并严密监测血钾。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "valsartan",
+      "b": "potassium",
+      "severity": "severe",
+      "mechanism": "ARB 减少钾排泄，与补钾叠加致高钾血症。",
+      "recommendation": "避免常规补钾；监测血钾与肾功能。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "enalapril",
+      "b": "potassium",
+      "severity": "severe",
+      "mechanism": "ACEI 与补钾叠加致高钾血症。",
+      "recommendation": "监测血钾；通常避免额外补钾。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "captopril",
+      "b": "ibuprofen",
+      "severity": "moderate",
+      "mechanism": "NSAID 削弱 ACEI 降压效果，并减少肾血流致肾损害（尤其是脱水/肾不全者）。",
+      "recommendation": "短期小量可控；长期合用监测血压与肾功能、电解质。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "furosemide",
+      "b": "digoxin",
+      "severity": "moderate",
+      "mechanism": "呋塞米致低钾血症，增强地高辛毒性。",
+      "recommendation": "监测血钾，低钾时补钾并复查地高辛浓度。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "amiodarone",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism": "胺碘酮抑制华法林代谢，显著升高 INR 与出血风险。",
+      "recommendation": "合用时华法林减量约 30-50%，密切监测 INR。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "amiodarone",
+      "b": "digoxin",
+      "severity": "severe",
+      "mechanism": "胺碘酮升高地高辛血药浓度，易致中毒。",
+      "recommendation": "地高辛减量约一半，监测血药浓度与心电图。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "diltiazem",
+      "b": "metoprolol",
+      "severity": "severe",
+      "mechanism": "非 DHP 类 CCB 与 β 阻滞剂叠加抑制心肌与传导。",
+      "recommendation": "合用需从小剂量起，监测心率、血压、心电图，警惕心动过缓/传导阻滞。",
+      "source": "心血管用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "diltiazem",
+      "b": "simvastatin",
+      "severity": "severe",
+      "mechanism": "地尔硫䓬抑制 CYP3A4，显著升高辛伐他汀浓度致肌病/横纹肌溶解。",
+      "recommendation": "辛伐他汀日剂量不超过 10mg，或换用匹伐他汀/瑞舒伐他汀。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "rivaroxaban",
+      "b": "aspirin",
+      "severity": "moderate",
+      "mechanism": "抗凝与抗血小板叠加，出血风险升高。",
+      "recommendation": "除非有明确指征（如近期支架），避免联用；如需联用加强监测。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "rivaroxaban",
+      "b": "ibuprofen",
+      "severity": "severe",
+      "mechanism": "抗凝药与 NSAID 合用显著增加消化道出血风险。",
+      "recommendation": "尽量避免；镇痛首选对乙酰氨基酚；必要时加用胃肠保护。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "rivaroxaban",
+      "b": "carbamazepine",
+      "severity": "moderate",
+      "mechanism": "卡马西平诱导 CYP3A4/P-gp，降低利伐沙班浓度，抗凝不足。",
+      "recommendation": "避免长期合用或换用受诱导影响小的抗凝策略并加强监测。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "isosorbide",
+      "b": "sildenafil",
+      "severity": "contra",
+      "mechanism": "长效硝酸酯与 PDE5 抑制剂协同扩血管，致灾难性低血压。",
+      "recommendation": "禁止合用；使用西地那非前确认未用硝酸酯类。",
+      "source": "药品说明书；心血管指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "metronidazole",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism": "甲硝唑抑制华法林代谢，升高 INR。",
+      "recommendation": "合用期间及停药后数日监测 INR，调整华法林剂量。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "erythromycin",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism": "红霉素抑制 CYP3A4/肝代谢，升高华法林浓度。",
+      "recommendation": "监测 INR，必要时减量华法林。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "erythromycin",
+      "b": "simvastatin",
+      "severity": "contra",
+      "mechanism": "红霉素强抑制 CYP3A4，使辛伐他汀浓度剧升，横纹肌溶解风险极高。",
+      "recommendation": "禁止联用；他汀换用瑞舒伐他汀或暂停辛伐他汀。",
+      "source": "FDA 标签；药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "erythromycin",
+      "b": "digoxin",
+      "severity": "moderate",
+      "mechanism": "红霉素改变肠道菌群/吸收，升高地高辛浓度。",
+      "recommendation": "监测地高辛浓度，注意中毒征象。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "ciprofloxacin",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism": "环丙沙星抑制华法林代谢，升高 INR。",
+      "recommendation": "监测 INR，必要时调整华法林剂量。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "ceftriaxone",
+      "b": "calcium",
+      "severity": "severe",
+      "mechanism": "头孢曲松与钙在新生儿/婴幼儿可形成肺/肾沉淀物；成人静脉同路亦需避免。",
+      "recommendation": "禁止与含钙静脉制剂同瓶/同路；口服钙剂与静脉头孢间隔给药。",
+      "source": "药品说明书；EMA 安全警示",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "acarbose",
+      "b": "metformin",
+      "severity": "mild",
+      "mechanism": "机制互补，改善餐后血糖，低血糖风险低。",
+      "recommendation": "常规联合，注意胃肠耐受与个体血糖。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "glimepiride",
+      "b": "aspirin",
+      "severity": "moderate",
+      "mechanism": "阿司匹林可增强磺脲类降糖，增加低血糖风险。",
+      "recommendation": "监测血糖，警惕低血糖；必要时调整降糖方案。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "glimepiride",
+      "b": "metoprolol",
+      "severity": "moderate",
+      "mechanism": "β阻滞剂掩盖低血糖的心悸/震颤等警觉症状。",
+      "recommendation": "加强血糖监测，告知患者非心悸性低血糖表现。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "sitagliptin",
+      "b": "metformin",
+      "severity": "mild",
+      "mechanism": "机制互补，低血糖风险低。",
+      "recommendation": "常规联合；依肾功能调整西格列汀剂量。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "sitagliptin",
+      "b": "glimepiride",
+      "severity": "mild",
+      "mechanism": "DPP-4 与磺脲叠加，轻度增加低血糖风险。",
+      "recommendation": "关注低血糖，必要时磺脲减量。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "levothyroxine",
+      "b": "warfarin",
+      "severity": "moderate",
+      "mechanism": "左甲状腺素增强华法林抗凝效应，使 INR 升高。",
+      "recommendation": "调整甲状腺素剂量时监测 INR，必要时调整华法林。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "salbutamol",
+      "b": "metoprolol",
+      "severity": "moderate",
+      "mechanism": "β2 激动剂与 β 阻滞剂相互拮抗，削弱平喘/降压效果。",
+      "recommendation": "避免常规合用；必须时用选择性 β1 阻滞剂并监测肺功能。",
+      "source": "哮喘诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "loratadine",
+      "b": "erythromycin",
+      "severity": "moderate",
+      "mechanism": "红霉素抑制代谢，升高氯雷他定血药浓度。",
+      "recommendation": "合用时注意嗜睡/心悸，必要时减量。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "domperidone",
+      "b": "erythromycin",
+      "severity": "severe",
+      "mechanism": "两者均延长 QT 间期，叠加致尖端扭转型室速风险。",
+      "recommendation": "避免联用；如确需促动力，换用其他方案并做心电图。",
+      "source": "EMA 安全警示；药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "pantoprazole",
+      "b": "clopidogrel",
+      "severity": "mild",
+      "mechanism": "泮托拉唑对 CYP2C19 抑制弱，对氯吡格雷影响很小。",
+      "recommendation": "双抗患者需用 PPI 时优先选泮托拉唑/雷贝拉唑。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "tramadol",
+      "b": "diazepam",
+      "severity": "severe",
+      "mechanism": "中枢抑制叠加，可致严重呼吸抑制与过度镇静。",
+      "recommendation": "避免合用；如必须，最低剂量并监测呼吸。",
+      "source": "CDC 阿片安全用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "tramadol",
+      "b": "sertraline",
+      "severity": "severe",
+      "mechanism": "曲马多与 SSRI 均增强 5-羟色胺能，致 5-羟色胺综合征。",
+      "recommendation": "避免合用；出现高热、肌阵挛、意识改变立即停药就医。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "celecoxib",
+      "b": "warfarin",
+      "severity": "severe",
+      "mechanism": "COX-2 抑制削弱血小板并损胃肠，与华法林出血风险叠加。",
+      "recommendation": "尽量避免；如必须，监测 INR 与便潜血，考虑胃肠保护。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "celecoxib",
+      "b": "aspirin",
+      "severity": "moderate",
+      "mechanism": "联用不抵消心血管风险，且增加胃肠出血/溃疡。",
+      "recommendation": "仅在明确心血管指征小剂量阿司匹林，并加用胃黏膜保护。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "sertraline",
+      "b": "warfarin",
+      "severity": "moderate",
+      "mechanism": "SSRI 影响血小板并可能升高 INR，增加出血。",
+      "recommendation": "监测 INR 与出血征象；关注上消化道出血。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "sertraline",
+      "b": "ibuprofen",
+      "severity": "moderate",
+      "mechanism": "SSRI 抑制血小板，与 NSAID 合用上消化道出血风险升高。",
+      "recommendation": "尽量短期小量；考虑加用 PPI 胃黏膜保护。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "carbamazepine",
+      "b": "warfarin",
+      "severity": "moderate",
+      "mechanism": "卡马西平诱导肝酶，加速华法林代谢，降低抗凝效果。",
+      "recommendation": "监测 INR，华法林可能需增量；不可擅自停药。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "carbamazepine",
+      "b": "sertraline",
+      "severity": "moderate",
+      "mechanism": "卡马西平诱导代谢，降低舍曲林血药浓度。",
+      "recommendation": "评估疗效，必要时调整抗抑郁药剂量或换用。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "calcium",
+      "b": "levothyroxine",
+      "severity": "moderate",
+      "mechanism": "钙剂在肠道络合左甲状腺素，显著降低其吸收。",
+      "recommendation": "两者间隔至少 4 小时服用；监测 TSH 调整剂量。",
+      "source": "药品说明书；甲状腺指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "ferrous",
+      "b": "levothyroxine",
+      "severity": "moderate",
+      "mechanism": "铁剂在肠道络合左甲状腺素，降低吸收。",
+      "recommendation": "间隔至少 4 小时；监测 TSH。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "ferrous",
+      "b": "ciprofloxacin",
+      "severity": "severe",
+      "mechanism": "铁剂在肠道络合喹诺酮，显著降低其吸收与疗效。",
+      "recommendation": "间隔至少 2-4 小时；监测感染疗效。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "ferrous",
+      "b": "calcium",
+      "severity": "moderate",
+      "mechanism": "钙铁同服相互竞争吸收，均下降。",
+      "recommendation": "分次、错开时间服用；可先铁后钙。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "allopurinol",
+      "b": "warfarin",
+      "severity": "moderate",
+      "mechanism": "别嘌醇可增强华法林抗凝，升高 INR。",
+      "recommendation": "监测 INR，必要时减量华法林。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "prednisone",
+      "b": "warfarin",
+      "severity": "moderate",
+      "mechanism": "糖皮质激素可影响华法林反应（先增强后减弱），并增加出血/溃疡。",
+      "recommendation": "合用期监测 INR；加用胃黏膜保护。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "prednisone",
+      "b": "ibuprofen",
+      "severity": "severe",
+      "mechanism": "激素与 NSAID 合用显著增加消化性溃疡与出血风险。",
+      "recommendation": "避免合用；镇痛首选对乙酰氨基酚并加用 PPI。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "prednisone",
+      "b": "metformin",
+      "severity": "mild",
+      "mechanism": "糖皮质激素升高血糖，可能削弱二甲双胍降糖。",
+      "recommendation": "监测血糖，必要时临时调整降糖方案。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "gabapentin",
+      "b": "morphine",
+      "severity": "severe",
+      "mechanism": "吗啡升高加巴喷丁浓度并叠加中枢抑制，呼吸抑制风险增加。",
+      "recommendation": "合用时加巴喷丁减量，监测镇静与呼吸。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "hydrotalcite",
+      "b": "levothyroxine",
+      "severity": "moderate",
+      "mechanism": "含铝/镁抗酸剂络合左甲状腺素，降低吸收。",
+      "recommendation": "间隔至少 4 小时服用。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "hydrotalcite",
+      "b": "ferrous",
+      "severity": "moderate",
+      "mechanism": "抗酸剂影响铁剂吸收。",
+      "recommendation": "间隔 2 小时以上服用。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_drug",
+      "a": "smectite",
+      "b": "warfarin",
+      "severity": "mild",
+      "mechanism": "蒙脱石吸附其他药物，可能降低其吸收。",
+      "recommendation": "与其他口服药间隔 1-2 小时。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "atorvastatin",
+      "b": "葡萄柚（西柚）",
+      "severity": "severe",
+      "mechanism": "葡萄柚抑制 CYP3A4，升高他汀血药浓度，增加肌病/横纹肌溶解风险。",
+      "recommendation": "服药期间避免大量食用葡萄柚及其果汁。",
+      "source": "FDA 标签；药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "simvastatin",
+      "b": "葡萄柚（西柚）",
+      "severity": "contra",
+      "mechanism": "葡萄柚显著升高辛伐他汀浓度，横纹肌溶解风险极高。",
+      "recommendation": "禁止食用葡萄柚/西柚及其制品。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "levothyroxine",
+      "b": "大豆制品",
+      "severity": "moderate",
+      "mechanism": "大豆蛋白/异黄酮影响左甲状腺素吸收。",
+      "recommendation": "尽量固定饮食，避免大量豆制品；监测 TSH，必要时调整剂量。",
+      "source": "甲状腺诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "levothyroxine",
+      "b": "高纤维食物",
+      "severity": "mild",
+      "mechanism": "膳食纤维可轻度降低左甲状腺素吸收。",
+      "recommendation": "晨空腹服药，与高纤餐间隔。",
+      "source": "甲状腺诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "warfarin",
+      "b": "富含维生素K食物（菠菜/西兰花/动物肝脏）",
+      "severity": "moderate",
+      "mechanism": "维生素K拮抗华法林抗凝，大幅波动饮食影响 INR。",
+      "recommendation": "保持饮食中维K摄入稳定，避免突然大量进补；规律监测 INR。",
+      "source": "抗凝管理指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "warfarin",
+      "b": "葡萄柚（西柚）",
+      "severity": "moderate",
+      "mechanism": "葡萄柚可升高华法林浓度，使 INR 上升。",
+      "recommendation": "限制葡萄柚摄入，监测 INR。",
+      "source": "抗凝管理指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "warfarin",
+      "b": "鱼油/银杏",
+      "severity": "moderate",
+      "mechanism": "鱼油/银杏有抗血小板作用，叠加华法林增加出血。",
+      "recommendation": "告知医师正在使用，监测出血与 INR。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "metformin",
+      "b": "酒精（饮酒）",
+      "severity": "severe",
+      "mechanism": "酒精干扰糖异生并增强二甲双胍，增加乳酸酸中毒风险。",
+      "recommendation": "用药期间避免饮酒或含酒精饮品。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "metronidazole",
+      "b": "酒精（饮酒）",
+      "severity": "contra",
+      "mechanism": "甲硝唑抑制乙醛脱氢酶，引发双硫仑样反应（面红、心悸、呕吐、低血压）。",
+      "recommendation": "用药期间及停药后至少 3 日内绝对禁酒及含酒精制剂。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "ciprofloxacin",
+      "b": "乳制品/含钙食物",
+      "severity": "moderate",
+      "mechanism": "钙在肠道络合喹诺酮，显著降低吸收。",
+      "recommendation": "与奶制品/钙剂间隔 2 小时以上。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "ferrous",
+      "b": "茶/咖啡（鞣酸）",
+      "severity": "moderate",
+      "mechanism": "鞣酸与铁络合，显著降低铁吸收。",
+      "recommendation": "服铁剂前后1-2小时避免饮茶/咖啡；可与维C同服促吸收。",
+      "source": "《临床药物相互作用》人民卫生出版社",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "captopril",
+      "b": "高钾食物（香蕉/橙汁/土豆）",
+      "severity": "moderate",
+      "mechanism": "ACEI 减少排钾，与高钾饮食叠加致高钾血症。",
+      "recommendation": "肾功能不佳者限制高钾食物，监测血钾。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "valsartan",
+      "b": "高钾食物（香蕉/橙汁/土豆）",
+      "severity": "moderate",
+      "mechanism": "ARB 减少排钾，与高钾饮食叠加。",
+      "recommendation": "肾功能不佳者限制高钾食物，监测血钾。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "digoxin",
+      "b": "高纤维食物",
+      "severity": "mild",
+      "mechanism": "高纤维可轻度降低地高辛吸收。",
+      "recommendation": "保持饮食规律，避免突然大量高纤餐。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "levofloxacin",
+      "b": "含钙/镁/铁食物",
+      "severity": "moderate",
+      "mechanism": "多价阳离子在肠道络合左氧氟沙星，降低吸收。",
+      "recommendation": "与乳制品/钙镁铁剂间隔 2 小时。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "sildenafil",
+      "b": "高脂餐",
+      "severity": "mild",
+      "mechanism": "高脂餐延缓西地那非吸收，推迟起效时间。",
+      "recommendation": "按需服用时避免高脂餐后立即服药。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_food",
+      "a": "allopurinol",
+      "b": "酒精（饮酒）",
+      "severity": "mild",
+      "mechanism": "酒精升高尿酸，削弱降尿酸效果并诱发痛风。",
+      "recommendation": "限酒，尤其啤酒/烈酒。",
+      "source": "痛风诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "warfarin",
+      "b": "肝病",
+      "severity": "severe",
+      "mechanism": "肝功能不全合成凝血因子下降，对华法林敏感，出血风险高。",
+      "recommendation": "谨慎使用并密切监测 INR，必要时减量或换用；肝病活动期避免。",
+      "source": "抗凝管理指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "warfarin",
+      "b": "肾病",
+      "severity": "moderate",
+      "mechanism": "肾功能不全影响华法林代谢/排泄，出血风险增加。",
+      "recommendation": "监测 INR 与肾功能，个体调整剂量。",
+      "source": "抗凝管理指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "ibuprofen",
+      "b": "高血压",
+      "severity": "moderate",
+      "mechanism": "NSAID 致水钠潴留并减弱降压药效，升高血压。",
+      "recommendation": "高血压者尽量短期小量，监测血压；优先对乙酰氨基酚。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "ibuprofen",
+      "b": "慢性心力衰竭",
+      "severity": "severe",
+      "mechanism": "NSAID 致水钠潴留、肾血流下降，加重心衰与容量负荷。",
+      "recommendation": "心衰患者避免使用；镇痛首选对乙酰氨基酚。",
+      "source": "心衰诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "ibuprofen",
+      "b": "慢性肾病",
+      "severity": "severe",
+      "mechanism": "NSAID 抑制前列腺素致肾血流下降，诱发急性肾损伤。",
+      "recommendation": "肾不全者避免长期使用；必须时最短疗程并监测肾功能。",
+      "source": "肾脏病用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "metformin",
+      "b": "肝病",
+      "severity": "moderate",
+      "mechanism": "肝功能不全影响乳酸清除，增加乳酸酸中毒风险。",
+      "recommendation": "肝功能明显异常者慎用或换用；监测乳酸。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "atorvastatin",
+      "b": "肝病",
+      "severity": "severe",
+      "mechanism": "他汀经肝代谢且有肝毒性，肝病者肌病/肝损风险高。",
+      "recommendation": "活动性肝病禁用；脂肪肝轻度可谨慎并监测肝功。",
+      "source": "血脂异常诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "amiodarone",
+      "b": "甲状腺疾病",
+      "severity": "moderate",
+      "mechanism": "胺碘酮含碘并影响甲状腺功能，可诱发甲亢或甲减。",
+      "recommendation": "用药前后及期间定期查甲功，异常时处理或停药。",
+      "source": "心律失常诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "salbutamol",
+      "b": "心律失常",
+      "severity": "moderate",
+      "mechanism": "β2 激动剂致心悸、心率增快，可诱发心律失常。",
+      "recommendation": "心血管/心律异常者慎用，监测心率与心电图。",
+      "source": "哮喘诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "sertraline",
+      "b": "癫痫/惊厥史",
+      "severity": "moderate",
+      "mechanism": "SSRI 可降低惊厥阈值，癫痫史者发作风险升高。",
+      "recommendation": "癫痫史者慎用，从小剂量起并监测。",
+      "source": "精神科用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "prednisone",
+      "b": "糖尿病",
+      "severity": "severe",
+      "mechanism": "糖皮质激素升高血糖，加重糖尿病控制。",
+      "recommendation": "加强血糖监测，临时调整降糖方案；尽量短程。",
+      "source": "糖尿病防治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "prednisone",
+      "b": "消化性溃疡",
+      "severity": "severe",
+      "mechanism": "激素抑制修复并增加胃酸，诱发/加重消化性溃疡与出血。",
+      "recommendation": "活动性溃疡避免使用；必须时加用 PPI 并监测便潜血。",
+      "source": "消化系用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "prednisone",
+      "b": "骨质疏松",
+      "severity": "moderate",
+      "mechanism": "长期激素加速骨流失，加重骨质疏松。",
+      "recommendation": "长期用者补充钙/维D，评估骨密度，考虑最小有效剂量。",
+      "source": "骨质疏松诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "prednisone",
+      "b": "青光眼",
+      "severity": "moderate",
+      "mechanism": "激素可升高眼内压，加重青光眼。",
+      "recommendation": "青光眼史者慎用，监测眼压。",
+      "source": "眼科用药提示",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "allopurinol",
+      "b": "肾病",
+      "severity": "moderate",
+      "mechanism": "别嘌醇经肾排泄，肾不全者蓄积、不良反应增加。",
+      "recommendation": "依肾功能减量；监测皮疹与肝肾功能。",
+      "source": "痛风诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "celecoxib",
+      "b": "消化道溃疡",
+      "severity": "severe",
+      "mechanism": "COX-2 抑制削弱胃黏膜保护，溃疡/出血风险升高。",
+      "recommendation": "活动性溃疡避免使用；既往溃疡者加用 PPI 并短程。",
+      "source": "消化系用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "celecoxib",
+      "b": "心血管病史",
+      "severity": "moderate",
+      "mechanism": "选择性 COX-2 抑制可能升高心血管事件风险。",
+      "recommendation": "心血管高危者慎用，评估获益风险，最短疗程。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "tramadol",
+      "b": "癫痫/惊厥史",
+      "severity": "severe",
+      "mechanism": "曲马多降低惊厥阈值，癫痫史者发作风险显著升高。",
+      "recommendation": "癫痫史避免使用；必须时谨慎并监测。",
+      "source": "UpToDate 临床顾问",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "domperidone",
+      "b": "心律失常",
+      "severity": "severe",
+      "mechanism": "多潘立酮延长 QT 间期，心律失常/低钾者尖端扭转风险高。",
+      "recommendation": "QT 延长/心律失常者禁用；避免与延长 QT 药合用。",
+      "source": "EMA 安全警示",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "levothyroxine",
+      "b": "冠心病/心绞痛",
+      "severity": "moderate",
+      "mechanism": "过量甲状腺素增加心肌耗氧，诱发心绞痛/心律失常。",
+      "recommendation": "心血管病患者从小剂量起始、缓慢加量，监测心率与 ECG。",
+      "source": "甲状腺诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "furosemide",
+      "b": "痛风",
+      "severity": "moderate",
+      "mechanism": "袢利尿剂升高尿酸，可诱发痛风发作。",
+      "recommendation": "痛风史者监测尿酸，必要时加降尿酸药。",
+      "source": "痛风诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "spironolactone",
+      "b": "肾病",
+      "severity": "moderate",
+      "mechanism": "保钾利尿在肾不全时易致高钾血症。",
+      "recommendation": "监测血钾肾功能，重度肾损避免。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "rivaroxaban",
+      "b": "肾病",
+      "severity": "severe",
+      "mechanism": "肾功能下降减慢利伐沙班清除，出血风险升高。",
+      "recommendation": "CrCl<50 减量或避免；监测出血与肾功能。",
+      "source": "FDA 标签",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "diltiazem",
+      "b": "慢性心力衰竭",
+      "severity": "moderate",
+      "mechanism": "负性肌力作用可加重收缩功能不佳的心衰。",
+      "recommendation": "失代偿心衰避免；稳定心衰小剂量并监测。",
+      "source": "心衰诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "amiodarone",
+      "b": "肺病/肺纤维化",
+      "severity": "moderate",
+      "mechanism": "胺碘酮可致肺毒性（间质性肺炎），肺病患者风险高。",
+      "recommendation": "基线胸片，出现咳嗽/呼吸困难及时评估；定期随访。",
+      "source": "心律失常诊治指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "gabapentin",
+      "b": "肾病",
+      "severity": "moderate",
+      "mechanism": "主要经肾排泄，肾不全者蓄积致嗜睡/水肿。",
+      "recommendation": "依肌酐清除率减量，监测不良反应。",
+      "source": "药品说明书",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "montelukast",
+      "b": "神经精神病史",
+      "severity": "moderate",
+      "mechanism": "罕见焦虑、失眠、激越、幻觉等神经精神事件。",
+      "recommendation": "有相关病史者关注情绪行为变化，异常时停药。",
+      "source": "FDA 安全通报",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "captopril",
+      "b": "肾病",
+      "severity": "moderate",
+      "mechanism": "ACEI 初期可升高血肌酐，肾动脉狭窄/肾不全者风险高。",
+      "recommendation": "起始小量，监测肌酐与血钾，双侧肾动脉狭窄禁用。",
+      "source": "高血压合理用药指南",
+      "updated": "2026-07-24"
+    },
+    {
+      "type": "drug_disease",
+      "a": "morphine",
+      "b": "睡眠呼吸暂停",
+      "severity": "severe",
+      "mechanism": "阿片类抑制呼吸中枢，睡眠呼吸暂停者可致致命低通气。",
+      "recommendation": "避免使用或极小剂量并监护，备呼吸支持。",
+      "source": "CDC 阿片安全用药指南",
+      "updated": "2026-07-24"
+    }
+  ]
+}

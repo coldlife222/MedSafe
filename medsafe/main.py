@@ -17,15 +17,40 @@ sys.path.insert(0, ROOT)
 
 # 统一日志与配置（离线，仅写本地文件）
 from core.logger import setup_logging
-from core.config import AppConfig
+from core.config import AppConfig, ensure_data_dir
+
+
+def _bootstrap_mirror(cfg: AppConfig, logger: logging.Logger) -> None:
+    """冻结运行时，首次启动把 JSON 主本镜像进 SQLite（只做一次）。"""
+    if not getattr(sys, "frozen", False):
+        return
+    try:
+        from db import MedSafeDB
+
+        db = MedSafeDB(cfg.db_path)
+        empty = db.count_drugs() == 0
+        db.close()
+        if not empty:
+            return
+        from store import get_store
+
+        result = get_store().resync_db(actor="bootstrap")
+        logger.info("首次启动：已把知识库镜像到 SQLite %s", result.get("drugs"))
+    except Exception as exc:  # 镜像失败不影响审查，仅记录
+        logger.warning("首次启动镜像数据库失败：%s", exc)
 
 
 def main():
     # 初始化日志与配置（离线，仅写本地文件）
     cfg = AppConfig.load()
+    if not ensure_data_dir(cfg):
+        # 冻结包内既没有 data/ 也无法释放到 exe 旁：尽早暴露，避免界面空白无从排查
+        print("知识库目录缺失：请确认 MedSafe.exe 完整，或在同目录放置 data/ 后重试。")
+        sys.exit(2)
     setup_logging(log_file=cfg.log_path, level=getattr(logging, cfg.log_level, logging.INFO))
     logger = logging.getLogger("medsafe")
     logger.info("MedSafe 启动 | 配置: %s", cfg.describe())
+    _bootstrap_mirror(cfg, logger)
 
     if "--selftest" in sys.argv:
         # 无界面自检：输出环境与知识库状态，便于排查「知识库为空 / 数据库缺失」等问题

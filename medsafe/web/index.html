@@ -57,6 +57,7 @@
   /* ---------- Main ---------- */
   .main{display:flex;flex-direction:column;overflow:hidden;min-width:0}
   .topbar{height:62px;flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px}
+  .topbar .btn{flex:0 0 auto;white-space:nowrap}
   .crumb{font-size:13px;color:var(--ink-3)}
   .crumb b{color:var(--ink);font-weight:600}
   .topbar .spacer{flex:1}
@@ -218,6 +219,41 @@
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
 
+  /* ---------- 审查工具：维度筛选 / 搜索 / 过滤状态 ---------- */
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius)}
+  .tbl-wrap .tbl{margin-top:0;min-width:560px}
+  .review-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .review-tools .filter-pills{flex:1;min-width:0}
+  .find-search{position:relative;flex:0 0 240px;min-width:180px}
+  .find-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+  .find-search input{width:100%;font-family:inherit;font-size:13px;padding:8px 12px 8px 34px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);transition:var(--t)}
+  .find-search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-100)}
+  .filter-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);background:var(--brand-50);border:1px solid var(--brand-100);border-radius:10px;padding:8px 14px;margin-bottom:14px}
+  .filter-bar.show{display:flex}
+  .filter-bar b{color:var(--brand)}
+  .filter-bar .clear{margin-left:auto;font-size:12px;font-weight:600;color:var(--brand);background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:6px}
+  .filter-bar .clear:hover{text-decoration:underline}
+  .find{animation:fadeUp .3s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .find mark,.sum-row mark{background:var(--brand-100);color:var(--brand);border-radius:3px;padding:0 2px}
+
+  /* 顶栏最高风险徽章 */
+  .risk-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .risk-chip.contra{color:var(--contra);background:var(--contra-bg);border-color:var(--contra-line)}
+  .risk-chip.severe{color:var(--severe);background:var(--severe-bg);border-color:var(--severe-line)}
+  .risk-chip.moderate{color:var(--moderate);background:var(--moderate-bg);border-color:var(--moderate-line)}
+  .risk-chip.mild{color:var(--mild);background:var(--mild-bg);border-color:var(--mild-line)}
+  .risk-chip.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line)}
+
+  /* 总结表工具按钮 */
+  .sum-tools{margin-left:auto;display:flex;gap:8px}
+  .mini-btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:4px 11px;cursor:pointer;transition:var(--t);font-family:inherit}
+  .mini-btn:hover{color:var(--brand);border-color:var(--brand-100);background:var(--brand-50)}
+  .mini-btn.done{color:var(--ok);border-color:var(--ok-line);background:var(--ok-bg)}
+  .empty .btn{margin-top:16px}
+  .rx-meta{display:flex;gap:16px;font-size:12px;color:var(--ink-3);margin-top:8px}
+  .rx-meta b{color:var(--ink-2);font-weight:600}
+
   /* ---------- Toast ---------- */
   .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);background:#16222c;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;transition:var(--t);pointer-events:none;z-index:50;box-shadow:var(--shadow-lg);max-width:80vw}
   .toast.show{opacity:.96;transform:translate(-50%,0)}
@@ -241,8 +277,15 @@
     .stat-row{grid-template-columns:repeat(2,1fr)}
     .content{padding:18px 14px 32px}
     .topbar{padding:0 14px;gap:8px}
+    .topbar .env{display:none}
+    .crumb{font-size:12px;white-space:nowrap}
     .patient-chip{display:none}
     .page-head h1{font-size:19px}
+    .review-tools{flex-direction:column;align-items:stretch}
+    .find-search{flex:1 1 auto}
+    .review-tools .filter-pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+    .review-tools .filter-pills .pill{flex:0 0 auto}
+    .risk-chip{font-size:11px;padding:5px 10px}
   }
   @media print{
     .sidebar,.mnav,.topbar,.export-row,.copy-btn{display:none!important}
@@ -304,6 +347,7 @@
       <div class="crumb">工作台 / <b id="crumb">审查结果</b></div>
       <div class="spacer"></div>
       <div class="env"><span class="dot"></span> <span id="envStat">离线 · 本地知识库</span></div>
+      <span class="risk-chip ok" id="riskChip" style="display:none"></span>
       <div class="patient-chip" id="ptHeader"><span class="av">?</span> 未选择患者</div>
       <button class="btn btn-primary" id="btnRunTop">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3Z" fill="currentColor"/></svg>
@@ -340,6 +384,7 @@
         <div id="reviewEmpty" class="empty">
           <div class="big">🩺</div>
           尚未审查。请到「处方录入」点击「运行审查」，或按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>。
+          <div><button class="btn btn-primary" onclick="switchView('rx')">前往处方录入</button></div>
         </div>
         <div id="reviewBody" style="display:none">
           <div class="stat-row" id="statRow"></div>
@@ -348,6 +393,10 @@
             <div class="card-h">
               <svg viewBox="0 0 24 24" fill="none"><path d="M9 5h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3Z" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               患者用药总结表<span class="chip" id="summaryCnt" style="margin-left:6px">0</span>
+              <span class="sum-tools">
+                <button class="mini-btn" id="sumToggle">全部展开</button>
+                <button class="mini-btn" id="sumCopy">复制总结</button>
+              </span>
             </div>
             <div class="card-b" id="summaryBox"></div>
           </div>
@@ -359,7 +408,24 @@
               </div>
               <div class="card-b" id="ptCard"></div>
             </div>
-            <div id="findingsBox"></div>
+            <div>
+              <div class="review-tools">
+                <div class="filter-pills" id="dimFilters">
+                  <span class="pill active" data-dim="all">全部维度</span>
+                  <span class="pill" data-dim="inter">相互作用</span>
+                  <span class="pill" data-dim="dose">剂量</span>
+                  <span class="pill" data-dim="contra">禁忌/过敏/妊娠</span>
+                  <span class="pill" data-dim="dup">重复用药</span>
+                  <span class="pill" data-dim="timing">给药时机</span>
+                </div>
+                <div class="find-search">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <input id="findSearch" placeholder="搜索发现：药名 / 关键词…" oninput="onFindQuery()" />
+                </div>
+              </div>
+              <div class="filter-bar" id="filterBar"></div>
+              <div id="findingsBox"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -398,6 +464,7 @@
 辛伐他汀 80 1
 布洛芬 400 3
 二甲双胍 1000 2</textarea>
+            <div class="rx-meta"><span>共 <b id="rxLines">0</b> 行</span><span>非空用药 <b id="rxDrugs">0</b> 条</span><span>支持 g/克 自动换算 mg</span></div>
           </div>
           <div class="export-row">
             <button class="btn btn-ghost" id="btnParse">解析预览</button>
@@ -448,6 +515,15 @@
   const $$ = s => document.querySelectorAll(s);
   // 严重度中文 → 英文 CSS class（对应 .stat/.find/.sev-tag）
   const SEV_CLS = {'禁忌':'contra','严重':'severe','中等':'moderate','轻度':'mild','提示':'info'};
+  // 维度筛选规则：按 category 关键词归组（与后端 checks 的 category 取值对应）
+  const DIM_RULES = [
+    {k:'all',   label:'全部维度',      test:()=>true},
+    {k:'inter', label:'相互作用',      test:c=>c.includes('相互作用')},
+    {k:'dose',  label:'剂量',          test:c=>c.includes('剂量')},
+    {k:'contra',label:'禁忌/过敏/妊娠',test:c=>c.includes('禁忌')},
+    {k:'dup',   label:'重复用药',      test:c=>c.includes('重复')},
+    {k:'timing',label:'给药时机',      test:c=>c.includes('时机')},
+  ];
   const LS_PATIENT = 'medsafe_patient', LS_RX = 'medsafe_rx';
 
   /* ---------- 视图切换 ---------- */
@@ -512,6 +588,7 @@
       renal:'中度不全',hepatic:'轻度不全',allergies:'青霉素',
       comorbidities:'活动性溃疡, 使用硝酸酯类药物, 高血压, 糖尿病, 肝病'});
     $('#rxText').value='阿司匹林 100 1\n华法林 5 1\n西地那非 50 1\n辛伐他汀 80 1\n布洛芬 400 3\n二甲双胍 1000 2';
+    updateRxMeta();
   }
   $('#pReset').onclick = ()=>{ loadExample(); persist(); toast('已载入示例患者与处方'); };
   $('#pClearSaved').onclick = ()=>{
@@ -551,20 +628,22 @@
       const res = await postJSON('/api/review', {patient:gatherPatient(), rx:$('#rxText').value});
       const data = await res.json();
       if(!data.parsed || !data.parsed.length){ box.innerHTML='<div class="empty">未解析到用药</div>'; return; }
-      box.innerHTML = '<table class="tbl"><thead><tr><th>药品</th><th>剂量</th><th>途径</th><th>频次</th><th>状态</th></tr></thead><tbody>' +
+      box.innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>药品</th><th>剂量</th><th>途径</th><th>频次</th><th>状态</th></tr></thead><tbody>' +
         data.parsed.map(p=>`<tr><td class="mono">${esc(p.name)}</td><td>${p.dose_mg??'-'} mg</td><td>${esc(p.route||'口服')}</td><td>${p.times??'-'} 次/日</td><td><span class="chip ${p.recognized?'':'warn'}">${p.recognized?'已识别':'未识别'}</span></td></tr>`).join('') +
-        '</tbody></table>';
+        '</tbody></table></div>';
     }catch(e){ toast('解析失败：'+errMsg(e), true); }
     finally{ setLoading(btn, false); }
   }
 
   /* ---------- 运行审查 ---------- */
-  let lastPayload = null, lastData = null, sevFilter = 'all';
+  let lastPayload = null, lastData = null, sevFilter = 'all', dimFilter = 'all', findQuery = '';
   async function runReview(){
     const btn = $('#btnReview'); setLoading(btn, true, '审查中…'); setLoading($('#btnRunTop'), true, '审查中…');
     const payload = {patient:gatherPatient(), rx:$('#rxText').value};
     lastPayload = payload;
-    sevFilter = 'all';
+    sevFilter = 'all'; dimFilter = 'all'; findQuery = '';
+    $('#findSearch').value = '';
+    $$('#dimFilters .pill').forEach(x=>x.classList.toggle('active', x.dataset.dim==='all'));
     showSkeleton();
     try{
       const res = await postJSON('/api/review', payload);
@@ -590,6 +669,18 @@
     const p = gatherPatient();
     const initial = (p.name||'患')[0] || '?';
     $('#ptHeader').innerHTML = `<span class="av">${esc(initial)}</span> ${esc(p.name||'匿名患者')} · ${esc(p.sex)} · ${esc(p.age||'?')}岁`;
+    // 顶栏最高风险徽章（top 为严重度字符串；空则回退到 findings 计算）
+    const rc = $('#riskChip');
+    const topSev = (typeof d.top==='string' && d.top) || (d.top && d.top.label)
+      || ['禁忌','严重','中等','轻度','提示'].find(s=>d.findings.some(f=>f.severity===s)) || '';
+    if(d.findings.length && topSev){
+      const cls = SEV_CLS[topSev];
+      rc.className = 'risk-chip '+(['contra','severe','moderate','mild'].includes(cls)?cls:'ok');
+      rc.textContent = '最高风险：'+topSev;
+    }else{
+      rc.className = 'risk-chip ok'; rc.textContent = '未检出明确风险';
+    }
+    rc.style.display = 'inline-flex';
     // 严重度统计（可点击过滤）
     const counts = {contra:0,severe:0,moderate:0,mild:0};
     d.findings.forEach(f=>{ const c=SEV_CLS[f.severity]||'info'; if(c in counts) counts[c]++; });
@@ -597,7 +688,11 @@
     $('#statRow').innerHTML =
       mk('contra','禁忌',counts.contra)+mk('severe','严重',counts.severe)+mk('moderate','中度',counts.moderate)+mk('mild','轻度',counts.mild)+
       `<div class="stat total ${sevFilter==='all'?'on':''}" data-sev="all" title="显示全部"><div class="bar"></div><div class="k">审查发现</div><div class="v">${d.findings.length}</div></div>`;
-    $$('#statRow .stat').forEach(s=>s.onclick=()=>{ sevFilter = (sevFilter===s.dataset.sev)?'all':s.dataset.sev; renderReview(d); });
+    $$('#statRow .stat').forEach(s=>s.onclick=()=>{
+      sevFilter = (sevFilter===s.dataset.sev)?'all':s.dataset.sev;
+      $$('#statRow .stat').forEach(x=>x.classList.toggle('on', x.dataset.sev===sevFilter));
+      renderFindings(d);   // 仅重渲发现列表，保留总结表展开状态
+    });
     $('#reviewBadge').textContent = d.findings.length;
     // 未识别药品警告
     const unrec = (d.parsed||[]).filter(x=>!x.recognized).map(x=>x.name);
@@ -623,27 +718,55 @@
     $('#reviewBody').style.display='block';
   }
 
+  function currentDimRule(){ return DIM_RULES.find(r=>r.k===dimFilter) || DIM_RULES[0]; }
+  function onFindQuery(){ findQuery = $('#findSearch').value.trim(); if(lastData) renderFindings(lastData); }
+  function clearFilters(){
+    sevFilter='all'; dimFilter='all'; findQuery='';
+    $('#findSearch').value='';
+    $$('#dimFilters .pill').forEach(x=>x.classList.toggle('active', x.dataset.dim==='all'));
+    $$('#statRow .stat').forEach(x=>x.classList.toggle('on', x.dataset.sev==='all'));
+    if(lastData) renderFindings(lastData);
+  }
+  function renderFilterBar(shown, total){
+    const bar = $('#filterBar');
+    const parts = [];
+    if(sevFilter!=='all') parts.push('等级：'+({contra:'禁忌',severe:'严重',moderate:'中等',mild:'轻度'}[sevFilter]||sevFilter));
+    if(dimFilter!=='all') parts.push('维度：'+currentDimRule().label);
+    if(findQuery) parts.push('关键词：“'+findQuery+'”');
+    if(!parts.length){ bar.className='filter-bar'; bar.innerHTML=''; return; }
+    bar.className='filter-bar show';
+    bar.innerHTML = '<span>已筛选：'+parts.map(esc).join(' · ')+'</span><b>'+shown+' / '+total+' 条</b>'
+      + '<button class="clear" onclick="clearFilters()">清除全部筛选</button>';
+  }
   function renderFindings(d){
     const fb = $('#findingsBox');
-    const list = d.findings.filter(f=> sevFilter==='all' || (SEV_CLS[f.severity]||'info')===sevFilter);
-    if(!d.findings.length){ fb.innerHTML='<div class="empty">未检出明确风险点（仍须结合临床判断）。</div>'; }
-    else if(!list.length){ fb.innerHTML='<div class="empty">该等级无发现。点击统计卡「审查发现」显示全部。</div>'; }
-    else {
-      fb.innerHTML = list.map((f,i)=>{
-        const c = SEV_CLS[f.severity]||'info';
-        const drugs = (f.drugs||[]).join(' + ');
-        return `<div class="find ${c}"><div class="edge"></div><div class="fb">
-          <div class="find-top"><span class="sev-tag ${c}">${esc(f.severity)}</span><span class="dim-tag">${esc(f.category)}</span>
-            ${f.recommendation?`<button class="copy-btn" data-rec="${esc(f.recommendation)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>复制建议</button>`:''}
-          </div>
-          <div class="title">${esc(f.title)}</div>
-          ${drugs?`<span class="drugs">${esc(drugs)}</span>`:''}
-          ${f.detail?`<div class="row"><span class="l">说明</span><span>${esc(f.detail)}</span></div>`:''}
-          ${f.recommendation?`<div class="row"><span class="l">临床建议</span><span class="rec">${esc(f.recommendation)}</span></div>`:''}
-        </div></div>`;
-      }).join('');
-      $$('#findingsBox .copy-btn').forEach(b=>b.onclick=()=>copyText(b.dataset.rec, b));
-    }
+    const rule = currentDimRule(), q = findQuery.toLowerCase();
+    const list = d.findings.filter(f=>{
+      if(sevFilter!=='all' && (SEV_CLS[f.severity]||'info')!==sevFilter) return false;
+      if(!rule.test(f.category||'')) return false;
+      if(q){
+        const hay = [f.title,f.category,f.detail,f.recommendation,(f.drugs||[]).join(' ')].filter(Boolean).join(' ').toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    renderFilterBar(list.length, d.findings.length);
+    if(!d.findings.length){ fb.innerHTML='<div class="empty">未检出明确风险点（仍须结合临床判断）。</div>'; return; }
+    if(!list.length){ fb.innerHTML='<div class="empty">当前筛选条件下无发现。<div><button class="btn btn-ghost" onclick="clearFilters()">清除筛选</button></div></div>'; return; }
+    fb.innerHTML = list.map(f=>{
+      const c = SEV_CLS[f.severity]||'info';
+      const drugs = (f.drugs||[]).join(' + ');
+      return `<div class="find ${c}"><div class="edge"></div><div class="fb">
+        <div class="find-top"><span class="sev-tag ${c}">${esc(f.severity)}</span><span class="dim-tag">${esc(f.category)}</span>
+          ${f.recommendation?`<button class="copy-btn" data-rec="${esc(f.recommendation)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>复制建议</button>`:''}
+        </div>
+        <div class="title">${hi(f.title,findQuery)}</div>
+        ${drugs?`<span class="drugs">${hi(drugs,findQuery)}</span>`:''}
+        ${f.detail?`<div class="row"><span class="l">说明</span><span>${hi(f.detail,findQuery)}</span></div>`:''}
+        ${f.recommendation?`<div class="row"><span class="l">临床建议</span><span class="rec">${hi(f.recommendation,findQuery)}</span></div>`:''}
+      </div></div>`;
+    }).join('');
+    $$('#findingsBox .copy-btn').forEach(b=>b.onclick=()=>copyText(b.dataset.rec, b));
   }
   /* 患者用药总结表：同一类注意事项只出现一行，涉及药品汇总显示 */
   function renderSummary(d){
@@ -654,7 +777,7 @@
       box.innerHTML = '<div class="empty" style="padding:24px 0">暂无需特别提示的用药注意事项。</div>';
       return;
     }
-    box.innerHTML = '<table class="tbl"><thead><tr><th style="width:44px">#</th><th>注意事项</th><th>涉及药品</th><th style="width:76px">等级</th><th style="width:96px">合并</th></tr></thead><tbody>' +
+    box.innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:44px">#</th><th>注意事项</th><th>涉及药品</th><th style="width:76px">等级</th><th style="width:96px">合并</th></tr></thead><tbody>' +
       notes.map((n,i)=>{
         const c = SEV_CLS[n.severity]||'info';
         const drugs = (n.drugs||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join(' ') || '—';
@@ -677,7 +800,7 @@
           <td><span class="sev-tag ${c}">${esc(n.severity)}</span></td>
           <td class="help">${parts.length>1?`合并 ${parts.length} 条 <span class="caret">▾</span>`:(parts.length===1?'1 条':'—')}</td>
         </tr>` + detail;
-      }).join('') + '</tbody></table>' +
+      }).join('') + '</tbody></table></div>' +
       '<div class="help" style="margin-top:10px">同一类注意事项只保留一条，涉及多个药品时统一提示。<b>点击任意一行</b>可展开查看它由哪些原始条文合并而来。</div>';
     $$('#summaryBox .sum-row.expandable').forEach(tr=>{
       tr.onclick = ()=>{
@@ -688,7 +811,27 @@
         tr.classList.toggle('open', !open);
       };
     });
+    sumAllOpen = false; $('#sumToggle').textContent = '全部展开';
   }
+  /* 总结表：全部展开/收起 + 一键复制为纯文本 */
+  let sumAllOpen = false;
+  $('#sumToggle').onclick = ()=>{
+    sumAllOpen = !sumAllOpen;
+    $$('#summaryBox .sum-more').forEach(m=>m.style.display = sumAllOpen?'table-row':'none');
+    $$('#summaryBox .sum-row.expandable').forEach(tr=>tr.classList.toggle('open', sumAllOpen));
+    $('#sumToggle').textContent = sumAllOpen?'全部收起':'全部展开';
+  };
+  $('#sumCopy').onclick = async ()=>{
+    const notes = (lastData && lastData.summary_notes) || [];
+    if(!notes.length){ toast('暂无总结可复制', true); return; }
+    const lines = notes.map((n,i)=>`${i+1}. [${n.severity}] ${n.text}\n   涉及药品：${(n.drugs||[]).join('、')||'—'}${n.group?'\n   分类：'+n.group:''}`);
+    const text = `患者用药总结表（共 ${notes.length} 条）\n\n` + lines.join('\n');
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    const b=$('#sumCopy'); b.classList.add('done'); b.textContent='已复制';
+    setTimeout(()=>{ b.classList.remove('done'); b.textContent='复制总结'; },1400);
+    toast('总结表已复制为纯文本');
+  };
 
   async function copyText(text, btn){
     try{ await navigator.clipboard.writeText(text); }
@@ -813,7 +956,20 @@
   $('#btnParse').onclick = parsePreview;
   $('#btnReview').onclick = runReview;
   $('#btnRunTop').onclick = runReview;
-  $('#btnClear').onclick = ()=>{ $('#rxText').value=''; $('#parsedBox').innerHTML=''; persist(); toast('已清空处方'); };
+  $('#btnClear').onclick = ()=>{ $('#rxText').value=''; $('#parsedBox').innerHTML=''; updateRxMeta(); persist(); toast('已清空处方'); };
+  $$('#dimFilters .pill').forEach(p=>p.addEventListener('click',()=>{
+    $$('#dimFilters .pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); dimFilter = p.dataset.dim;
+    if(lastData) renderFindings(lastData);
+  }));
+
+  /* 处方录入：实时行数 / 用药条数统计 */
+  function updateRxMeta(){
+    const v = $('#rxText').value;
+    $('#rxLines').textContent = v.trim() ? v.split('\n').length : 0;
+    $('#rxDrugs').textContent = v.split('\n').filter(x=>x.trim()).length;
+  }
+  $('#rxText').addEventListener('input', updateRxMeta);
 
   // 快捷键：Ctrl/Cmd+Enter 运行审查；/ 聚焦知识库搜索
   document.addEventListener('keydown', e=>{
@@ -828,6 +984,7 @@
     await refreshSideStats();
     // 本机有保存则恢复，否则载入示例；随后立即审查使界面打开即呈满状态
     if(!restoreLocal()) loadExample();
+    updateRxMeta();
     try{ await runReview(); }catch(e){ /* 离线/错误时保留空白态 */ }
   })();
 </script>

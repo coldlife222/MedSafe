@@ -8,11 +8,37 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from typing import Dict, List, Optional
 
 from .schema import interaction_id, normalize_type
 
-_DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
+
+def _default_data_dir() -> str:
+    """推断知识库目录。
+
+    源码运行就是 ``medsafe/data``；PyInstaller 冻结后 ``__file__`` 位于临时解压目录，
+    直接据此拼路径会让桌面端读内置副本、而 Web 端读写 exe 旁的目录，两边数据不一致。
+    因此冻结时优先用 ``AppConfig`` 的目录（exe 旁，可写）；该目录尚未释放时
+    退回包内副本，保证首次启动至少能审查。
+    """
+    if getattr(sys, "frozen", False):
+        try:
+            from .config import AppConfig
+
+            target = AppConfig().knowledge_base_dir
+            if os.path.isdir(target):
+                return target
+            bundled = os.path.join(getattr(sys, "_MEIPASS", ""), "data")
+            if os.path.isdir(bundled):
+                return bundled
+            return target
+        except Exception:  # 配置异常不应让知识库直接不可用
+            pass
+    return os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
+
+
+_DATA_DIR = _default_data_dir()
 
 # 知识库分层加载顺序：基础库（drugs/interactions.json）之后依次叠加下列文件。
 # user_kb.json 必须位于最后，它承载本机经 API 维护的增量、覆盖与删除墓碑。

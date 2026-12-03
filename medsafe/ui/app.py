@@ -416,6 +416,16 @@ class App:
                  bg=SEV_COLORS[top], fg="#ffffff", anchor="w",
                  font=FONT_TITLE).pack(fill="x", padx=PAD_L, pady=(PAD_M, 0))
 
+        # 患者用药总结表（合并同类注意事项，与 Web 端同源）
+        notes = getattr(r, "summary_notes", []) or []
+        tk.Label(self.res_inner, text=f"患者用药总结表（{len(notes)} 条）", bg=PANEL_BG,
+                 fg="#0b1220", font=FONT_TITLE).pack(anchor="w", padx=PAD_L, pady=(PAD_M, PAD_S))
+        if not notes:
+            tk.Label(self.res_inner, text="暂无需特别提示的用药注意事项。", bg=PANEL_BG,
+                     fg=MUTED, font=FONT_BODY).pack(anchor="w", padx=PAD_L)
+        for i, note in enumerate(notes, 1):
+            self._summary_card(note, i)
+
         # 发现卡片
         tk.Label(self.res_inner, text="审查发现", bg=PANEL_BG, fg="#0b1220",
                  font=FONT_TITLE).pack(anchor="w", padx=PAD_L, pady=(PAD_M, PAD_S))
@@ -431,6 +441,66 @@ class App:
             for h in r.schedule_hints:
                 tk.Label(self.res_inner, text=f"· {h}", bg=PANEL_BG, fg="#33414f",
                          anchor="w", font=FONT_BODY).pack(fill="x", padx=PAD_L + PAD_S)
+
+    def _summary_card(self, note, index: int):
+        """总结表的一行：注意事项 + 涉及药品 + 等级 + 可展开的合并明细。"""
+        sev = getattr(note, "severity", Severity.INFO)
+        color = SEV_COLORS.get(sev, MUTED)
+        card = self._card(self.res_inner)
+        card.pack(fill="x", padx=PAD_L, pady=PAD_S)
+        tk.Frame(card, bg=color, width=6).pack(side="left", fill="y")
+        box = tk.Frame(card, bg=CARD_BG)
+        box.pack(side="left", fill="both", expand=True)
+
+        head = tk.Frame(box, bg=CARD_BG)
+        head.pack(fill="x", padx=PAD_M, pady=(PAD_S, 0))
+        tk.Label(head, text=f"{index}", bg=CARD_BG, fg=MUTED, font=FONT_SMALL,
+                 width=2).pack(side="left")
+        tk.Label(head, text=SEV_ZH.get(sev, ""), bg=color, fg="#ffffff",
+                 font=("Microsoft YaHei", 9, "bold"), padx=6, pady=2).pack(side="right")
+        tk.Label(head, text=getattr(note, "text", ""), bg=CARD_BG, fg="#0b1220",
+                 font=FONT_TITLE, anchor="w", justify="left",
+                 wraplength=640).pack(side="left", padx=(PAD_XS, PAD_S))
+
+        group = getattr(note, "group", "") or ""
+        sources = getattr(note, "sources", []) or []
+        meta = group
+        if sources:
+            meta = f"{meta} · 来源：{'/'.join(sources)}" if meta else f"来源：{'/'.join(sources)}"
+        if meta:
+            tk.Label(box, text=meta, bg=CARD_BG, fg=MUTED, font=FONT_SMALL,
+                     anchor="w", justify="left", wraplength=700).pack(anchor="w", padx=PAD_M)
+        drugs = "、".join(getattr(note, "drugs", []) or []) or "—"
+        tk.Label(box, text=f"涉及药品：{drugs}", bg=CARD_BG, fg="#33414f", font=FONT_BODY,
+                 anchor="w", justify="left", wraplength=700).pack(anchor="w", padx=PAD_M, pady=(2, 0))
+
+        parts = getattr(note, "items", []) or []
+        if len(parts) > 1:
+            detail = tk.Frame(box, bg=CARD_BG)
+            for part in parts:
+                part_drugs = "、".join(part.get("drugs") or []) or "—"
+                tk.Label(detail,
+                         text=f"· [{part.get('source') or '—'}] {part.get('text') or '—'}（{part_drugs}）",
+                         bg=CARD_BG, fg=MUTED, font=FONT_SMALL, anchor="w", justify="left",
+                         wraplength=670).pack(anchor="w", padx=PAD_M, pady=1)
+            toggle = tk.Label(box, text=f"▸ 展开合并明细（由 {len(parts)} 条原始信息合并）",
+                              bg=CARD_BG, fg=ACCENT_DK, font=FONT_SMALL,
+                              cursor="hand2", anchor="w")
+            toggle.pack(anchor="w", padx=PAD_M, pady=(2, PAD_S))
+            opened = {"v": False}
+
+            def _toggle(_event=None):
+                opened["v"] = not opened["v"]
+                if opened["v"]:
+                    detail.pack(fill="x", before=toggle)
+                    toggle.config(text=f"▾ 收起合并明细（由 {len(parts)} 条原始信息合并）")
+                else:
+                    detail.pack_forget()
+                    toggle.config(text=f"▸ 展开合并明细（由 {len(parts)} 条原始信息合并）")
+
+            toggle.bind("<Button-1>", _toggle)
+        else:
+            tk.Frame(box, bg=CARD_BG, height=PAD_S).pack()
 
     def _find_card(self, fnd):
         c = self._card(self.res_inner)

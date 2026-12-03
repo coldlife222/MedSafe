@@ -14,10 +14,29 @@ import hashlib
 import json
 import os
 import sqlite3
+import sys
 from datetime import datetime, timezone
 from typing import Any, Iterable, Optional
 
-DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "medsafe.db")
+
+def _default_db_path() -> str:
+    """默认数据库路径。
+
+    源码运行时就是 ``medsafe/medsafe.db``；PyInstaller 冻结后 ``__file__`` 指向临时解压
+    目录，若沿用会把统计/审计写进 Temp（退出即丢），因此改用 ``AppConfig`` 的路径
+    （exe 旁），与写穿层 ``store.py`` 保持一致。
+    """
+    if getattr(sys, "frozen", False):
+        try:
+            from core.config import AppConfig
+
+            return AppConfig().db_path
+        except Exception:  # 配置异常时退回包内路径，至少保证可打开
+            pass
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "medsafe.db")
+
+
+DEFAULT_DB_PATH = _default_db_path()
 
 # 药品表字段顺序（用于构造 SQL）
 _DRUG_COLUMNS = [

@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 from dataclasses import dataclass, field
 from typing import Optional
@@ -95,3 +96,58 @@ class AppConfig:
             "log_path": self.log_path,
             "log_level": self.log_level,
         }
+
+
+def bundled_data_dir() -> str:
+    """PyInstaller 单文件运行时内置的 ``data/`` 目录；源码运行时返回空串。"""
+    base = getattr(sys, "_MEIPASS", "")
+    if not base:
+        return ""
+    path = os.path.join(base, "data")
+    return path if os.path.isdir(path) else ""
+
+
+def _has_json(directory: str) -> bool:
+    try:
+        return any(name.lower().endswith(".json") for name in os.listdir(directory))
+    except OSError:
+        return False
+
+
+def ensure_data_dir(cfg: "AppConfig") -> bool:
+    """确保冻结运行时 exe 旁存在可写知识库目录。
+
+    PyInstaller onefile 把 ``data/`` 打进包里，运行时解压到临时目录；临时目录会在
+    退出后删除，故写入必须落到 exe 旁边。首次启动时把内置知识库**复制**过去
+    （只补缺失文件，绝不覆盖已有的 ``user_kb.json``），此后所有读写都落在 exe 旁。
+
+    Args:
+        cfg: 已加载的应用配置（必要时会被就地修正 ``data_dir``）。
+
+    Returns:
+        是否存在可用的知识库目录（True 时调用方可继续加载知识库）。
+    """
+    if not getattr(sys, "frozen", False):
+        return True
+
+    target = cfg.knowledge_base_dir
+    if os.path.isdir(target) and _has_json(target):
+        return True
+
+    source = bundled_data_dir()
+    if not source:
+        return False
+
+    try:
+        os.makedirs(target, exist_ok=True)
+        for name in os.listdir(source):
+            src = os.path.join(source, name)
+            dst = os.path.join(target, name)
+            if os.path.isfile(src) and not os.path.exists(dst):
+                shutil.copy2(src, dst)
+        return _has_json(target)
+    except OSError:
+        # 目录不可写（如装在 Program Files）：退回包内只读副本，
+        # 审查与检索仍可用，写接口会按既有逻辑返回不可写错误。
+        cfg.data_dir = source
+        return True

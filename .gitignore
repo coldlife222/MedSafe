@@ -8,3 +8,6 @@ __pycache__/
 .workbuddy/
 .DS_Store
 Thumbs.db
+/MedSafe处方智能审查台_课程设计报告.docx
+*.db
+/medsafe/dist/MedSafe.exe
